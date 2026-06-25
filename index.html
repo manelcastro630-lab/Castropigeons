@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pombal Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--sky:#2563EB;--sky-l:#DBEAFE;--sky-d:#1D4ED8;--sage:#4B7C59;--sage-l:#DCFCE7;--slate:#1E293B;--slate-m:#475569;--slate-l:#94A3B8;--bg:#F8FAFC;--surf:#fff;--bdr:#E2E8F0;--red:#DC2626;--red-l:#FEE2E2;--amb:#D97706;--amb-l:#FEF3C7;--r:8px;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:11px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#brand{background:var(--slate);height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex-shrink:0}
+.logo{color:#fff;font-weight:700;font-size:.95rem}
+.tbts{display:flex;gap:5px}
+#cnt{flex:1;overflow-y:auto;padding:10px}
+#nav{background:var(--slate);height:50px;display:flex;flex-shrink:0;border-top:1px solid rgba(255,255,255,.1)}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;color:#94A3B8;font-family:'Inter',sans-serif;font-size:.5rem;cursor:pointer;border-top:2px solid transparent;padding:0 1px}
+#nav button.on{color:#fff;border-top-color:var(--sky)}
+#nav button .ni{font-size:14px;line-height:1}
+.sec{display:none}.sec.on{display:block}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:6px;font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;cursor:pointer;border:1px solid transparent}
+.bp{background:var(--sky);color:#fff}.bp:hover{background:var(--sky-d)}
+.bg{background:transparent;color:var(--slate-m);border-color:var(--bdr)}.bg:hover{background:var(--bg)}
+.br{background:var(--red);color:#fff}.br:hover{background:#b91c1c}
+.bsm{padding:3px 8px;font-size:.7rem}
+.card{background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:9px}
+.ch{padding:7px 10px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.ch h3{font-size:.76rem;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.71rem}
+thead tr{background:#F1F5F9}
+th{text-align:left;padding:4px 8px;font-size:.58rem;text-transform:uppercase;letter-spacing:.4px;color:var(--slate-l);font-weight:600;white-space:nowrap;cursor:pointer}
+td{padding:4px 8px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#F8FAFC}
+.srch{border:1px solid var(--bdr);border-radius:5px;padding:3px 7px;font-family:'Inter',sans-serif;font-size:.7rem;width:150px;outline:none}
+.srch:focus{border-color:var(--sky)}
+.bdg{display:inline-block;padding:1px 5px;border-radius:20px;font-size:.6rem;font-weight:600}
+.bm{background:var(--sky-l);color:var(--sky-d)}.bf{background:#fce7f3;color:#9d174d}
+.ba{background:var(--sage-l);color:#166534}.bs{background:var(--amb-l);color:#92400e}.bd{background:#f1f5f9;color:var(--slate-l)}
+.rng{font-family:monospace;font-size:.63rem;background:#F1F5F9;border:1px solid var(--bdr);padding:1px 4px;border-radius:3px;color:var(--slate-m)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #ddd;vertical-align:middle;margin-right:3px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.chip{padding:2px 9px;border-radius:20px;font-size:.65rem;font-weight:500;border:1px solid var(--bdr);background:var(--surf);cursor:pointer;color:var(--slate-m)}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
+.stat{background:var(--surf);border-radius:var(--r);padding:7px 9px;box-shadow:var(--sh);border-left:3px solid var(--bdr)}
+.stat.b{border-left-color:var(--sky)}.stat.g{border-left-color:var(--sage)}.stat.a{border-left-color:var(--amb)}.stat.r{border-left-color:var(--red)}
+.slbl{font-size:.57rem;text-transform:uppercase;letter-spacing:.5px;color:var(--slate-l);margin-bottom:1px}
+.sval{font-size:1.25rem;font-weight:700;line-height:1.1}
+.ssub{font-size:.57rem;color:var(--slate-l)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dc{background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);padding:9px}
+.dc h3{font-size:.7rem;font-weight:600;margin-bottom:6px}
+.ai{display:flex;gap:6px;align-items:flex-start;padding:3px 0;border-bottom:1px solid var(--bdr);font-size:.67rem}
+.ai:last-child{border-bottom:none}
+.ado{width:6px;height:6px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.ado.b{background:var(--sky)}.ado.g{background:var(--sage)}.ado.a{background:var(--amb)}.ado.r{background:var(--red)}
+.atx{color:var(--slate-m);flex:1}.atm{color:var(--slate-l);font-size:.58rem;white-space:nowrap}
+.bchart{display:flex;gap:3px;align-items:flex-end;height:46px;margin-top:5px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.bbar{width:100%;background:var(--sky-l);border-radius:3px 3px 0 0;border-bottom:2px solid var(--sky)}
+.blbl{font-size:.5rem;color:var(--slate-l)}
+.rmw{position:relative;display:inline-block}
+.rmb{border:1px solid var(--bdr);background:var(--surf);border-radius:4px;padding:1px 6px;font-size:12px;cursor:pointer;color:var(--slate-m);letter-spacing:1px;line-height:1.4}
+.rm{display:none;position:absolute;right:0;top:calc(100% + 2px);background:var(--surf);border:1px solid var(--bdr);border-radius:7px;box-shadow:0 4px 16px rgba(0,0,0,.13);min-width:145px;z-index:500;overflow:hidden}
+.rm.on{display:block}
+.rm button{display:flex;align-items:center;gap:6px;width:100%;padding:6px 11px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:.72rem;color:var(--slate);cursor:pointer;text-align:left}
+.rm button:hover{background:var(--bg)}
+.rm button.dng{color:var(--red)}.rm button.dng:hover{background:var(--red-l)}
+.rms{height:1px;background:var(--bdr);margin:2px 0}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
+.ov.on{display:flex}
+.modal{background:var(--surf);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);width:480px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal.sm{width:310px}
+.mh{padding:10px 14px 8px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.mh h2{font-size:.86rem;font-weight:700}
+.mx{border:none;background:transparent;cursor:pointer;font-size:16px;color:var(--slate-l);padding:1px 5px;border-radius:4px;line-height:1}
+.mx:hover{background:var(--bg);color:var(--slate)}
+.mb{padding:10px 14px}
+.mf{padding:8px 14px;border-top:1px solid var(--bdr);display:flex;justify-content:flex-end;gap:6px;align-items:center}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fi{display:flex;flex-direction:column;gap:3px}
+.full{grid-column:1/-1}
+label{font-size:.67rem;font-weight:600;color:var(--slate-m)}
+input,select,textarea{border:1px solid var(--bdr);border-radius:5px;padding:4px 7px;font-family:'Inter',sans-serif;font-size:.74rem;outline:none;background:var(--surf);color:var(--slate);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)}
+textarea{resize:vertical;min-height:46px}
+.phw{width:66px;height:66px;border-radius:7px;border:2px dashed var(--bdr);background:var(--bg);position:relative;overflow:hidden;flex-shrink:0}
+.phw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;border-radius:5px}
+.phw .php{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.57rem;color:var(--slate-l);line-height:1.4;pointer-events:none;text-align:center}
+.phw input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.thumb{width:25px;height:25px;border-radius:4px;object-fit:cover;vertical-align:middle;border:1px solid var(--bdr)}
+.noth{width:25px;height:25px;border-radius:4px;background:var(--bg);border:1px solid var(--bdr);display:inline-flex;align-items:center;justify-content:center;font-size:11px;vertical-align:middle}
+.csugg{display:none;flex-wrap:wrap;gap:3px;margin-top:4px}
+.cchip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:.62rem;border:1px solid var(--bdr);background:var(--surf);cursor:pointer;color:var(--slate-m)}
+.cchip:hover{border-color:var(--sky);color:var(--sky)}
+.cdot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.ptabs{display:flex;gap:2px;margin-bottom:8px}
+.ptab{padding:4px 11px;border:1px solid var(--bdr);background:var(--surf);border-radius:6px 6px 0 0;font-family:'Inter',sans-serif;font-size:.7rem;font-weight:500;color:var(--slate-m);cursor:pointer;border-bottom:none}
+.ptab.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.pnode{border:1px solid var(--bdr);border-left:3px solid var(--bdr);border-radius:5px;padding:5px 8px;margin:2px 0;min-width:100px;background:var(--bg);font-size:.66rem;cursor:pointer;transition:box-shadow .15s}
+.pnode:hover{box-shadow:0 0 0 2px var(--sky)}
+.pnode.male{border-left-color:var(--sky)}.pnode.female{border-left-color:#ec4899}
+.pnode.root{background:var(--sky-l);border-color:var(--sky);cursor:default;min-width:120px}
+.pnode.root:hover{box-shadow:none}.pnode.empty{opacity:.4;border-style:dashed}
+.pnr{font-family:monospace;font-size:.58rem;color:var(--slate-l)}
+.pnn{font-weight:700;margin-top:1px}.pnc{font-size:.58rem;color:var(--slate-l);margin-top:1px}
+.pns{display:none;margin-top:4px}.pns select{font-size:.62rem;padding:2px 4px}
+.lv{display:flex;flex-direction:column;justify-content:space-around;margin:0 7px}
+.lct{border-left:2px solid var(--bdr);border-top:2px solid var(--bdr);height:50%;width:11px;border-radius:0 4px 0 0}
+.lcb{border-left:2px solid var(--bdr);border-bottom:2px solid var(--bdr);height:50%;width:11px;border-radius:0 0 4px 0}
+.fgrp{margin-bottom:11px}
+.ftit{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--slate-l);margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.fcnt{background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:0 5px;font-size:.58rem;color:var(--slate-m)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:4px}
+.fc{background:var(--surf);border:1px solid var(--bdr);border-left:3px solid var(--bdr);border-radius:5px;padding:5px 8px;font-size:.69rem;cursor:pointer}
+.fc:hover{box-shadow:0 0 0 2px var(--sky)}
+.fc .fn{font-weight:700}.fc .fr{font-family:monospace;font-size:.59rem;color:var(--slate-l)}.fc .fl{font-size:.61rem;font-weight:600;margin-top:2px}
+.fc.rp{border-left-color:var(--red)}.fc.rp .fl{color:var(--red)}
+.fc.rc{border-left-color:var(--sky)}.fc.rc .fl{color:var(--sky)}
+.fc.rs{border-left-color:var(--sage)}.fc.rs .fl{color:var(--sage)}
+.fc.rh{border-left-color:var(--amb)}.fc.rh .fl{color:var(--amb)}
+.fc.ru{border-left-color:#7C3AED}.fc.ru .fl{color:#7C3AED}
+.fc.rco{border-left-color:#0891B2}.fc.rco .fl{color:#0891B2}
+.hi{background:var(--bg);border-radius:5px;padding:6px 8px;margin-bottom:5px;border-left:3px solid var(--sage);font-size:.69rem}
+.hd{font-size:.59rem;color:var(--slate-l);margin-bottom:2px}.ht{font-weight:600}.hb{color:var(--slate-m);margin-top:2px}
+.empty{text-align:center;padding:26px 14px;color:var(--slate-l)}
+.empty .ei{font-size:22px;margin-bottom:6px}.empty p{font-size:.73rem}
+.bkbox{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--r);padding:12px;margin-bottom:9px}
+.bkbox h4{font-size:.76rem;font-weight:700;margin-bottom:5px}
+.bkbox p{font-size:.69rem;color:var(--slate-m);margin-bottom:7px;line-height:1.5}
+.iet input,.iet select{padding:2px 5px;font-size:.67rem;border-radius:4px;border:1px solid var(--sky);width:100%;min-width:55px}
+@media print{body *{visibility:hidden!important}#pra,#pra *{visibility:visible!important}#pra{position:fixed!important;inset:0!important;background:white!important;z-index:99999!important}}
+#pra{display:none}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:10px}
+</style>
+</head>
+<body>
+<div id="pra"></div>
+
+<div id="brand">
+  <div class="logo">🕊️ Pombal Pro</div>
+  <div class="tbts">
+    <button class="btn bg bsm" onclick="openM('m-listpdf')" style="color:#94A3B8;border-color:rgba(255,255,255,.2)">📄 Listagem</button>
+    <button class="btn bg bsm" onclick="goS('backup')" style="color:#94A3B8;border-color:rgba(255,255,255,.2)">💾 Backup</button>
+    <button class="btn bp bsm" onclick="openAdd()">+ Adicionar</button>
+  </div>
+</div>
+
+<div id="cnt">
+
+<!-- DASHBOARD -->
+<div id="s-dashboard" class="sec on">
+  <div class="stats">
+    <div class="stat b"><div class="slbl">Total</div><div class="sval" id="st-tot">0</div><div class="ssub">Ativos</div></div>
+    <div class="stat g"><div class="slbl">Fêmeas</div><div class="sval" id="st-f">0</div><div class="ssub">Plantel</div></div>
+    <div class="stat a"><div class="slbl">Machos</div><div class="sval" id="st-m">0</div><div class="ssub">Plantel</div></div>
+    <div class="stat r"><div class="slbl">Corridas</div><div class="sval" id="st-r">0</div><div class="ssub">Registadas</div></div>
+  </div>
+  <div class="dgrid">
+    <div class="dc"><h3>🕊️ Pombos Recentes</h3><div id="d-pigs"></div></div>
+    <div class="dc"><h3>📅 Atividade</h3><div id="d-act"></div></div>
+    <div class="dc"><h3>📊 Nascimentos por Ano</h3><div class="bchart" id="d-chart"></div></div>
+    <div class="dc"><h3>💊 Próximos Tratamentos</h3><div id="d-hlth"></div></div>
+  </div>
+</div>
+
+<!-- POMBOS -->
+<div id="s-pigeons" class="sec">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;flex-wrap:wrap;gap:5px">
+    <div class="chips">
+      <span class="chip on" onclick="setF(this,'all')">Todos</span>
+      <span class="chip" onclick="setF(this,'M')">♂ Machos</span>
+      <span class="chip" onclick="setF(this,'F')">♀ Fêmeas</span>
+      <span class="chip" onclick="setF(this,'ativo')">Ativos</span>
+      <span class="chip" onclick="setF(this,'vendido')">Vendidos</span>
+    </div>
+    <div style="display:flex;gap:5px">
+      <button class="btn bg bsm" id="btn-ea" onclick="toggleEA()">✏️ Editar Tudo</button>
+      <button class="btn bp bsm" id="btn-sa" onclick="saveAllPigs()" style="display:none">💾 Guardar Tudo</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><h3>Plantel</h3><input class="srch" type="text" placeholder="🔍 Pesquisar…" oninput="pSrch=this.value.toLowerCase();rPigs()"></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr>
+        <th>Foto</th><th onclick="pSort('ring')">Anel ↕</th><th onclick="pSort('name')">Nome ↕</th>
+        <th onclick="pSort('year')">Ano ↕</th><th>Sexo</th><th>Cor</th><th>Raça</th>
+        <th>Estado</th><th>Pai</th><th>Mãe</th><th></th>
+      </tr></thead>
+      <tbody id="pigs-tb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- PEDIGREE -->
+<div id="s-pedigree" class="sec">
+  <div class="card" style="padding:8px;margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+    <label style="font-size:.68rem;font-weight:600;color:var(--slate-m);white-space:nowrap">Pombo:</label>
+    <select id="ped-sel" onchange="rPed()" style="width:210px"></select>
+    <div id="ped-par" style="display:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      <label style="font-size:.68rem;font-weight:600;color:var(--slate-m)">Pai:</label>
+      <select id="ped-f" onchange="savePP()" style="width:155px"></select>
+      <label style="font-size:.68rem;font-weight:600;color:var(--slate-m)">Mãe:</label>
+      <select id="ped-m" onchange="savePP()" style="width:155px"></select>
+    </div>
+    <button class="btn bp bsm" id="btn-pdf" onclick="printPed()" style="display:none;margin-left:auto">🖨️ PDF</button>
+  </div>
+  <div class="ptabs">
+    <button class="ptab on" id="tab-tree" onclick="setPTab('tree')">🌳 Árvore</button>
+    <button class="ptab" id="tab-fam" onclick="setPTab('fam')">👨‍👩‍👧‍👦 Familiares</button>
+  </div>
+  <div id="ped-tree"></div>
+  <div id="ped-fam" style="display:none"></div>
+</div>
+
+<!-- CORRIDAS -->
+<div id="s-races" class="sec">
+  <div class="card">
+    <div class="ch"><h3>Corridas</h3><input class="srch" type="text" placeholder="🔍 Pesquisar…" oninput="rRaces(this.value)"></div>
+    <table><thead><tr><th>Nome</th><th>Data</th><th>km</th><th>Lançamento</th><th>Pombos</th><th></th></tr></thead>
+    <tbody id="races-tb"></tbody></table>
+  </div>
+</div>
+
+<!-- RESULTADOS -->
+<div id="s-results" class="sec">
+  <div class="card">
+    <div class="ch"><h3>Resultados</h3>
+      <select id="res-filt" onchange="rResults()" style="font-size:.7rem;padding:3px 6px;border:1px solid var(--bdr);border-radius:5px;outline:none">
+        <option value="">Todas as corridas</option>
+      </select>
+    </div>
+    <table><thead><tr><th>Corrida</th><th>Pombo</th><th>Anel</th><th>Pos.</th><th>Vel.</th><th>Tempo</th></tr></thead>
+    <tbody id="res-tb"></tbody></table>
+  </div>
+</div>
+
+<!-- SAÚDE -->
+<div id="s-health" class="sec"><div id="hlth-list"></div></div>
+
+<!-- MEDICAMENTOS -->
+<div id="s-meds" class="sec">
+  <div class="card"><div class="ch"><h3>Medicamentos</h3></div>
+    <table><thead><tr><th>Nome</th><th>Tipo</th><th>Validade</th><th>Stock</th><th></th></tr></thead>
+    <tbody id="meds-tb"></tbody></table>
+  </div>
+</div>
+
+<!-- REPRODUÇÃO -->
+<div id="s-breed" class="sec">
+  <div class="card"><div class="ch"><h3>Casais &amp; Reprodução</h3></div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Macho ♂</th><th>Fêmea ♀</th><th>Ninhada</th><th>Ovos</th><th>Ecl.</th><th>Estado</th><th>Borrachos / Notas</th><th></th></tr></thead>
+      <tbody id="breed-tb"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- RAÇAS -->
+<div id="s-breeds" class="sec">
+  <div class="card"><div class="ch"><h3>Raças de Pombos</h3></div>
+    <table><thead><tr><th>Nome</th><th>Origem</th><th>Descrição</th><th>Pombos</th><th></th></tr></thead>
+    <tbody id="breeds-tb"></tbody></table>
+  </div>
+</div>
+
+<!-- CONTACTOS -->
+<div id="s-contacts" class="sec">
+  <div class="card"><div class="ch"><h3>Contactos</h3></div>
+    <table><thead><tr><th>Nome</th><th>Clube</th><th>Telefone</th><th>Email</th><th></th></tr></thead>
+    <tbody id="cont-tb"></tbody></table>
+  </div>
+</div>
+
+<!-- BACKUP -->
+<div id="s-backup" class="sec">
+  <div class="bkbox">
+    <h4>💾 Exportar Cópia de Segurança</h4>
+    <p>Guarda todos os dados num ficheiro JSON no teu dispositivo.</p>
+    <button class="btn bp" onclick="exportData()">⬇ Exportar backup.json</button>
+  </div>
+  <div class="bkbox">
+    <h4>📂 Restaurar Cópia de Segurança</h4>
+    <p>Carrega um ficheiro de backup. <b>Atenção:</b> os dados atuais serão substituídos.</p>
+    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--surf);border:1px solid var(--bdr);border-radius:6px;padding:5px 11px;font-size:.75rem;font-weight:500;color:var(--slate-m)">
+      📁 Escolher ficheiro<input type="file" accept=".json" onchange="importData(this)" style="display:none">
+    </label>
+  </div>
+  <div class="bkbox">
+    <h4>🗑️ Limpar todos os dados</h4>
+    <p>Remove todos os dados e repõe os dados de exemplo.</p>
+    <button class="btn br bsm" onclick="resetData()">🗑️ Limpar e repor</button>
+  </div>
+  <div class="bkbox" style="background:var(--sky-l);border-color:var(--sky)">
+    <h4 style="color:var(--sky-d)">ℹ️ Estado do armazenamento</h4>
+    <p id="bk-info" style="margin-bottom:0"></p>
+  </div>
+</div>
+
+</div><!-- /cnt -->
+
+<div id="nav">
+  <button class="on" data-s="dashboard" onclick="goS('dashboard')"><span class="ni">📊</span>Início</button>
+  <button data-s="pigeons" onclick="goS('pigeons')"><span class="ni">🕊️</span>Pombos</button>
+  <button data-s="pedigree" onclick="goS('pedigree')"><span class="ni">🌳</span>Pedigree</button>
+  <button data-s="races" onclick="goS('races')"><span class="ni">🏁</span>Corridas</button>
+  <button data-s="results" onclick="goS('results')"><span class="ni">🏆</span>Resultados</button>
+  <button data-s="health" onclick="goS('health')"><span class="ni">💊</span>Saúde</button>
+  <button data-s="meds" onclick="goS('meds')"><span class="ni">🧪</span>Medicamentos</button>
+  <button data-s="breed" onclick="goS('breed')"><span class="ni">🥚</span>Reprodução</button>
+  <button data-s="breeds" onclick="goS('breeds')"><span class="ni">🐦</span>Raças</button>
+  <button data-s="contacts" onclick="goS('contacts')"><span class="ni">📋</span>Contactos</button>
+  <button data-s="backup" onclick="goS('backup')"><span class="ni">💾</span>Backup</button>
+</div>
+
+<!-- CONFIRM -->
+<div class="ov" id="m-confirm">
+  <div class="modal sm">
+    <div class="mh"><h2>⚠️ Confirmar</h2></div>
+    <div class="mb"><p id="cfm-msg" style="font-size:.8rem;color:var(--slate-m);line-height:1.5;white-space:pre-line"></p></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-confirm')">Cancelar</button><button class="btn br" id="cfm-ok">Confirmar</button></div>
+  </div>
+</div>
+
+<!-- LISTAGEM PDF -->
+<div class="ov" id="m-listpdf">
+  <div class="modal" style="width:400px">
+    <div class="mh"><h2>📄 Imprimir Listagem PDF</h2><button class="mx" onclick="closeM('m-listpdf')">✕</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fi full"><label>Tipo de Listagem</label>
+          <select id="lp-tipo">
+            <option value="todos">Todos os Pombos</option>
+            <option value="ativo" selected>Pombos Ativos</option>
+            <option value="voador">Voadores (com resultados)</option>
+            <option value="reprodutor">Reprodutores (em casais)</option>
+            <option value="semresult">Ativos sem resultados</option>
+            <option value="vendido">Vendidos</option>
+            <option value="morto">Mortos / Perdidos</option>
+          </select>
+        </div>
+        <div class="fi"><label>Filtrar por Sexo</label>
+          <select id="lp-sexo"><option value="">Ambos</option><option value="M">♂ Machos</option><option value="F">♀ Fêmeas</option></select>
+        </div>
+        <div class="fi"><label>Filtrar por Ano</label>
+          <input id="lp-ano" type="number" placeholder="vazio = todos">
+        </div>
+        <div class="fi full"><label>Agrupar por</label>
+          <select id="lp-agrup">
+            <option value="">Sem agrupamento</option>
+            <option value="sexo">Sexo</option>
+            <option value="ano">Ano de nascimento</option>
+            <option value="raca">Raça</option>
+            <option value="cor">Cor</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:9px;padding:7px;background:var(--sky-l);border-radius:5px;font-size:.67rem;color:var(--sky-d)">
+        ℹ️ Inclui: foto, anel, nome, ano, sexo, cor, raça, pai, mãe, corridas e notas.
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-listpdf')">Cancelar</button><button class="btn bp" onclick="printListPDF()">🖨️ Imprimir PDF</button></div>
+  </div>
+</div>
+
+<!-- POMBO -->
+<div class="ov" id="m-pig">
+  <div class="modal">
+    <div class="mh"><h2 id="mpig-t">Adicionar Pombo</h2><button class="mx" onclick="closeM('m-pig')">✕</button></div>
+    <div class="mb">
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+        <div class="phw">
+          <img id="ph-prev" alt="">
+          <div class="php"><span style="font-size:19px">📷</span>Foto</div>
+          <input type="file" accept="image/*" onchange="onPhoto(this)" title="Escolher foto">
+        </div>
+        <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <div class="fi"><label>Anel *</label><input id="f-ring" placeholder="PT-2024-01234"></div>
+          <div class="fi"><label>Nome</label><input id="f-name" placeholder="ex: Campeão"></div>
+          <div class="fi"><label>Ano</label><input id="f-year" type="number" placeholder="2024"></div>
+          <div class="fi"><label>Sexo</label><select id="f-sex"><option value="M">♂ Macho</option><option value="F">♀ Fêmea</option></select></div>
+        </div>
+      </div>
+      <div class="fg">
+        <div class="fi full"><label>Cor</label>
+          <div style="position:relative">
+            <input id="f-color" type="text" placeholder="ex: Azul Barrado…" oninput="onCI(this.value)" autocomplete="off">
+            <span id="cdot" style="position:absolute;right:7px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;border:1px solid #ccc;background:#aaa;pointer-events:none"></span>
+          </div>
+          <div id="csugg" class="csugg"></div>
+        </div>
+        <div class="fi"><label>Raça</label>
+          <input id="f-breed" type="text" placeholder="ex: Viajante Belga…" oninput="onBI(this.value)" autocomplete="off">
+          <div id="bsugg" class="csugg"></div>
+        </div>
+        <div class="fi"><label>Estado</label>
+          <select id="f-status"><option value="ativo">Ativo</option><option value="vendido">Vendido</option><option value="morto">Morto</option><option value="perdido">Perdido</option></select>
+        </div>
+        <div class="fi"><label>Pai</label><select id="f-father"></select></div>
+        <div class="fi"><label>Mãe</label><select id="f-mother"></select></div>
+        <div class="fi full"><label>Observações</label><textarea id="f-notes" placeholder="Notas…"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn br bsm" id="ph-rm" onclick="rmPhoto()" style="display:none;margin-right:auto">🗑️ Foto</button>
+      <button class="btn bg" onclick="closeM('m-pig')">Cancelar</button>
+      <button class="btn bp" onclick="savePig()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CORRIDA -->
+<div class="ov" id="m-race">
+  <div class="modal">
+    <div class="mh"><h2 id="mrace-t">Adicionar Corrida</h2><button class="mx" onclick="closeM('m-race')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi full"><label>Nome</label><input id="r-name"></div>
+      <div class="fi"><label>Data</label><input id="r-date" type="date"></div>
+      <div class="fi"><label>Distância (km)</label><input id="r-dist" type="number"></div>
+      <div class="fi full"><label>Ponto de Lançamento</label><input id="r-launch"></div>
+      <div class="fi full"><label>Notas</label><textarea id="r-notes"></textarea></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-race')">Cancelar</button><button class="btn bp" onclick="saveRace()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="ov" id="m-res">
+  <div class="modal">
+    <div class="mh"><h2>Adicionar Resultado</h2><button class="mx" onclick="closeM('m-res')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi full"><label>Corrida</label><select id="rs-race"></select></div>
+      <div class="fi full"><label>Pombo</label><select id="rs-pig"></select></div>
+      <div class="fi"><label>Posição</label><input id="rs-pos" type="number" min="1"></div>
+      <div class="fi"><label>Velocidade (m/min)</label><input id="rs-spd" type="number"></div>
+      <div class="fi full"><label>Tempo (hh:mm:ss)</label><input id="rs-time" placeholder="08:45:22"></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-res')">Cancelar</button><button class="btn bp" onclick="saveRes()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- SAÚDE -->
+<div class="ov" id="m-hlth">
+  <div class="modal">
+    <div class="mh"><h2>Registar Tratamento</h2><button class="mx" onclick="closeM('m-hlth')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi"><label>Data</label><input id="h-date" type="date"></div>
+      <div class="fi"><label>Tipo</label><select id="h-type"><option>Vacinação</option><option>Desparasitação</option><option>Antibiótico</option><option>Vitaminas</option><option>Exame</option><option>Outro</option></select></div>
+      <div class="fi full"><label>Título / Produto</label><input id="h-title"></div>
+      <div class="fi full"><label>Pombo (vazio = todo o plantel)</label><select id="h-pig"></select></div>
+      <div class="fi full"><label>Descrição</label><textarea id="h-desc"></textarea></div>
+      <div class="fi"><label>Próximo tratamento</label><input id="h-next" type="date"></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-hlth')">Cancelar</button><button class="btn bp" onclick="saveHlth()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- MED -->
+<div class="ov" id="m-med">
+  <div class="modal">
+    <div class="mh"><h2>Medicamento</h2><button class="mx" onclick="closeM('m-med')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi"><label>Nome</label><input id="med-n"></div>
+      <div class="fi"><label>Tipo</label><select id="med-t"><option>Vacina</option><option>Antibiótico</option><option>Antiparasitário</option><option>Vitamina</option><option>Suplemento</option><option>Outro</option></select></div>
+      <div class="fi"><label>Validade</label><input id="med-e" type="date"></div>
+      <div class="fi"><label>Stock</label><input id="med-s"></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-med')">Cancelar</button><button class="btn bp" onclick="saveMed()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- CASAL -->
+<div class="ov" id="m-breed">
+  <div class="modal" style="width:520px">
+    <div class="mh"><h2 id="mbreed-t">Registar Casal</h2><button class="mx" onclick="closeM('m-breed')">✕</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fi"><label>Macho ♂</label><select id="b-male"></select></div>
+        <div class="fi"><label>Fêmea ♀</label><select id="b-fem"></select></div>
+        <div class="fi"><label>Ninhada nº</label><input id="b-cl" type="number" placeholder="1" min="1"></div>
+        <div class="fi"><label>Estado</label><select id="b-st"><option value="ativo">Ativo</option><option value="incubação">Incubação</option><option value="concluído">Concluído</option></select></div>
+        <div class="fi"><label>Ovos postos</label><input id="b-eg" type="number" min="0" placeholder="0"></div>
+        <div class="fi"><label>Ovos eclodidos</label><input id="b-eh" type="number" min="0" placeholder="0"></div>
+        <div class="fi"><label>Data de postura</label><input id="b-edate" type="date"></div>
+        <div class="fi"><label>Data prev. de eclosão</label><input id="b-hdate" type="date"></div>
+        <div class="fi full"><label>Notas da ninhada</label><textarea id="b-notes" style="min-height:38px"></textarea></div>
+      </div>
+      <div style="margin-top:11px;border-top:1px solid var(--bdr);padding-top:9px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <label style="font-size:.72rem;font-weight:700;color:var(--slate)">🐦 Filhos / Borrachos</label>
+          <button class="btn bg bsm" type="button" onclick="addChickRow()">+ Adicionar borracho</button>
+        </div>
+        <div style="font-size:.63rem;color:var(--slate-l);margin-bottom:5px">Anel · Ano · Sexo · Cor · Nome</div>
+        <div id="chick-rows"></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-breed')">Cancelar</button><button class="btn bp" onclick="saveBreed()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- RAÇA -->
+<div class="ov" id="m-breedtype">
+  <div class="modal">
+    <div class="mh"><h2>Adicionar Raça</h2><button class="mx" onclick="closeM('m-breedtype')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi"><label>Nome da Raça *</label><input id="bt-name" placeholder="ex: Viajante Belga"></div>
+      <div class="fi"><label>Origem</label><input id="bt-origin" placeholder="ex: Bélgica"></div>
+      <div class="fi full"><label>Descrição</label><textarea id="bt-desc"></textarea></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-breedtype')">Cancelar</button><button class="btn bp" onclick="saveBT()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="ov" id="m-cont">
+  <div class="modal">
+    <div class="mh"><h2>Contacto</h2><button class="mx" onclick="closeM('m-cont')">✕</button></div>
+    <div class="mb"><div class="fg">
+      <div class="fi"><label>Nome</label><input id="c-n"></div>
+      <div class="fi"><label>Clube</label><input id="c-c"></div>
+      <div class="fi"><label>Telefone</label><input id="c-p" type="tel"></div>
+      <div class="fi"><label>Email</label><input id="c-e" type="email"></div>
+    </div></div>
+    <div class="mf"><button class="btn bg" onclick="closeM('m-cont')">Cancelar</button><button class="btn bp" onclick="saveCont()">Guardar</button></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+var db={pigeons:[],races:[],results:[],health:[],breed:[],contacts:[],meds:[],breedtypes:[]};
+var acts=[];
+var curSec='dashboard',pedTab='tree';
+var pFlt='all',pSrch='',pSk={k:'year',a:false};
+var eaMode=false,editPig=null,editRace=null,editBreedIdx=null,pendPhoto=null,cfmCb=null;
+
+var COLORS=[
+  {n:'Azul Barrado',h:'#4B8FDC'},{n:'Azul Xadrez',h:'#2563EB'},{n:'Azul Liso',h:'#1D4ED8'},{n:'Azul Escuro',h:'#1e3a6e'},
+  {n:'Vermelho Barrado',h:'#DC4B4B'},{n:'Vermelho Xadrez',h:'#B91C1C'},{n:'Vermelho Liso',h:'#ef4444'},
+  {n:'Branco',h:'#E8E8E8'},{n:'Branco com Marcas',h:'#d4d4d4'},{n:'Perlado',h:'#cbd5e1'},
+  {n:'Cinza',h:'#94A3B8'},{n:'Cinza Escuro',h:'#64748B'},{n:'Preto',h:'#1E293B'},{n:'Preto com Brilho',h:'#0f172a'},
+  {n:'Castanho',h:'#92400E'},{n:'Castanho Claro',h:'#b45309'},{n:'Amarelo',h:'#FBBF24'},{n:'Creme',h:'#FDE68A'},
+  {n:'Cor de Mel',h:'#D97706'},{n:'Laranja',h:'#EA580C'},{n:'Malhado Azul',h:'#818CF8'},
+  {n:'Malhado Vermelho',h:'#F87171'},{n:'Tigrado',h:'#6B7280'},{n:'Rosa',h:'#FBCFE8'},{n:'Verde Metálico',h:'#059669'}
+];
+function chex(n){var c=COLORS.find(function(x){return x.n.toLowerCase()===n.toLowerCase();});return c?c.h:'#aaa';}
+
+// ── PERSIST ──
+function saveDB(){try{localStorage.setItem('pp5',JSON.stringify({db:db,acts:acts}));}catch(e){}}
+function loadDB(){
+  try{var s=localStorage.getItem('pp5');if(s){var d=JSON.parse(s);db=d.db||db;if(!db.breedtypes)db.breedtypes=[];acts=d.acts||[];}else{seedDB();}}
+  catch(e){seedDB();}
+}
+function seedDB(){
+  db.breedtypes=[{id:1,name:'Viajante Belga',origin:'Bélgica',desc:'Alta performance, longas distâncias.'},{id:2,name:'Viajante Inglês',origin:'UK',desc:'Robusto, ideal para competição.'}];
+  db.pigeons=[
+    {id:1,ring:'PT-2022-00101',name:'Trovão',year:2022,sex:'M',color:'Azul Barrado',breed:'Viajante Belga',status:'ativo',father:'',mother:'',notes:'Excelente velocista',photo:''},
+    {id:2,ring:'PT-2022-00202',name:'Estrela',year:2022,sex:'F',color:'Vermelho Barrado',breed:'Viajante Belga',status:'ativo',father:'',mother:'',notes:'',photo:''},
+    {id:3,ring:'PT-2023-00311',name:'Relâmpago',year:2023,sex:'M',color:'Branco',breed:'',status:'ativo',father:1,mother:2,notes:'Filho de Trovão x Estrela',photo:''},
+    {id:4,ring:'PT-2023-00412',name:'Aurora',year:2023,sex:'F',color:'Creme',breed:'',status:'ativo',father:1,mother:2,notes:'',photo:''},
+    {id:5,ring:'PT-2021-00056',name:'Veloz',year:2021,sex:'M',color:'Cinza',breed:'',status:'vendido',father:'',mother:'',notes:'',photo:''},
+    {id:6,ring:'PT-2024-00601',name:'Nova',year:2024,sex:'F',color:'Preto',breed:'',status:'ativo',father:3,mother:4,notes:'',photo:''},
+  ];
+  db.races=[{id:1,name:'Grande Prémio Lisboa 2024',date:'2024-04-15',dist:523,launch:'Valladolid',notes:''},{id:2,name:'Taça Nacional 2024',date:'2024-06-08',dist:750,launch:'Madrid',notes:''}];
+  db.results=[{id:1,raceId:1,pigId:1,pos:2,spd:1412,time:'07:20:15'},{id:2,raceId:1,pigId:3,pos:5,spd:1389,time:'07:27:04'},{id:3,raceId:2,pigId:1,pos:1,spd:1488,time:'09:05:33'}];
+  db.health=[{id:1,date:'2024-03-01',type:'Vacinação',title:'Vacina Paramixovirose',pigId:'',desc:'Todo o plantel.',next:'2025-03-01'}];
+  db.breed=[{id:1,maleId:1,femaleId:2,clutch:1,status:'concluído',eggs:2,hatched:2,eggDate:'2023-04-01',hatchDate:'2023-04-19',notes:'Boa ninhada',chicks:[{ring:'PT-2023-00311',year:2023,sex:'M',color:'Branco',name:'Relâmpago'},{ring:'PT-2023-00412',year:2023,sex:'F',color:'Creme',name:'Aurora'}]}];
+  db.contacts=[{id:1,name:'António Ferreira',club:'Colombófilos do Norte',phone:'+351 912 111 222',email:'antonio@pombal.pt'}];
+  db.meds=[{id:1,name:'Paramix Forte',type:'Vacina',exp:'2025-12-01',stock:'50 doses'}];
+  saveDB();
+}
+
+// ── HELPERS ──
+function uid(a){return a.length?Math.max.apply(null,a.map(function(x){return x.id;}))+1:1;}
+function gp(id){return db.pigeons.find(function(p){return p.id==id;});}
+function gr(id){return db.races.find(function(r){return r.id==id;});}
+function fd(d){return d?new Date(d).toLocaleDateString('pt-PT'):'—';}
+function cdot(c){var h=chex(c);return '<span class="dot" style="background:'+h+';'+(h==='#E8E8E8'||h==='#d4d4d4'?'border-color:#999':'border-color:#ccc')+'"></span>';}
+function sxB(s){return s==='M'?'<span class="bdg bm">♂</span>':'<span class="bdg bf">♀</span>';}
+function stB(s){var m={ativo:'ba',vendido:'bs',morto:'bd',perdido:'bd'};var l={ativo:'Ativo',vendido:'Vendido',morto:'Morto',perdido:'Perdido'};return '<span class="bdg '+(m[s]||'bd')+'">'+(l[s]||s)+'</span>';}
+function addAct(t,c){acts.unshift({t:t,c:c,d:new Date()});if(acts.length>20)acts.pop();}
+function tAgo(d){var s=Math.floor((new Date()-new Date(d))/1000);if(s<60)return 'agora';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d';}
+
+// ── MODALS ──
+function openM(id){document.getElementById(id).classList.add('on');}
+function closeM(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('on');});});
+document.getElementById('cfm-ok').addEventListener('click',function(){closeM('m-confirm');if(cfmCb){cfmCb();cfmCb=null;}});
+function confirm2(msg,lbl,cb){cfmCb=cb;document.getElementById('cfm-msg').textContent=msg;document.getElementById('cfm-ok').textContent=lbl||'Confirmar';openM('m-confirm');}
+
+// ── NAV ──
+var addMap={pigeons:function(){openPigM();},races:function(){openRaceM();},results:function(){openResM();},health:function(){openHlthM();},meds:function(){openMedM();},breed:function(){openBreedM();},contacts:function(){openContM();},breeds:function(){openBTM();}};
+function openAdd(){if(addMap[curSec])addMap[curSec]();}
+function goS(s){
+  curSec=s;
+  document.querySelectorAll('.sec').forEach(function(x){x.classList.remove('on');});
+  document.getElementById('s-'+s).classList.add('on');
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);});
+  if(s==='dashboard')rDash();
+  else if(s==='pigeons'){if(eaMode)cancelEA();rPigs();}
+  else if(s==='pedigree')fillPedSel();
+  else if(s==='races')rRaces('');
+  else if(s==='results'){fillResFilter();rResults();}
+  else if(s==='health')rHlth();
+  else if(s==='meds')rMeds();
+  else if(s==='breed')rBreed();
+  else if(s==='breeds')rBTs();
+  else if(s==='contacts')rConts();
+  else if(s==='backup')rBkInfo();
+}
+function toggleRM(btn){var m=btn.nextElementSibling;var was=m.classList.contains('on');closeRMs();if(!was)m.classList.add('on');}
+function closeRMs(){document.querySelectorAll('.rm.on').forEach(function(m){m.classList.remove('on');});}
+document.addEventListener('click',function(e){if(!e.target.closest('.rmw'))closeRMs();});
+
+// ── PHOTO ──
+function onPhoto(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){pendPhoto=e.target.result;setPrev(pendPhoto);};r.readAsDataURL(f);}
+function setPrev(src){var i=document.getElementById('ph-prev');var p=document.querySelector('.php');var b=document.getElementById('ph-rm');var w=document.querySelector('.phw');if(src){i.src=src;i.style.display='block';p.style.display='none';b.style.display='';w.style.border='none';}else{i.src='';i.style.display='none';p.style.display='flex';b.style.display='none';w.style.border='2px dashed var(--bdr)';}}
+function rmPhoto(){pendPhoto=null;document.querySelector('.phw input[type=file]').value='';setPrev(null);}
+
+// ── COLOR ──
+function onCI(v){var d=document.getElementById('cdot');if(d)d.style.background=chex(v);var w=document.getElementById('csugg');var q=v.toLowerCase().trim();var ms=q?COLORS.filter(function(c){return c.n.toLowerCase().indexOf(q)>=0;}):COLORS;if(!ms.length){w.style.display='none';return;}w.style.display='flex';w.innerHTML=ms.map(function(c){return '<span class="cchip" onclick="pickC(this,\''+c.n.replace(/'/g,"\\'")+'\')"><span class="cdot" style="background:'+c.h+'"></span>'+c.n+'</span>';}).join('');}
+function pickC(el,n){document.getElementById('f-color').value=n;document.getElementById('cdot').style.background=chex(n);document.getElementById('csugg').style.display='none';}
+function initCI(v){document.getElementById('f-color').value=v||'';document.getElementById('cdot').style.background=chex(v||'');onCI('');}
+
+// ── BREED FIELD ──
+function onBI(v){var w=document.getElementById('bsugg');var q=v.toLowerCase().trim();var used=[];db.pigeons.forEach(function(p){if(p.breed&&used.indexOf(p.breed)<0)used.push(p.breed);});db.breedtypes.forEach(function(b){if(used.indexOf(b.name)<0)used.push(b.name);});var ms=q?used.filter(function(n){return n.toLowerCase().indexOf(q)>=0;}):used;if(!ms.length){w.style.display='none';return;}w.style.display='flex';w.innerHTML=ms.map(function(n){return '<span class="cchip" onclick="pickB(this,\''+n.replace(/'/g,"\\'")+'\')">'+n+'</span>';}).join('');}
+function pickB(el,n){document.getElementById('f-breed').value=n;document.getElementById('bsugg').style.display='none';}
+
+// ── PIGEONS ──
+function openPigM(idx){
+  editPig=(idx!==undefined)?idx:null;
+  document.getElementById('mpig-t').textContent=(editPig!==null)?'Editar Pombo':'Adicionar Pombo';
+  var curId=(editPig!==null)?db.pigeons[editPig].id:-1;
+  var fs=document.getElementById('f-father');var ms=document.getElementById('f-mother');
+  fs.innerHTML='<option value="">— sem registo —</option>';ms.innerHTML='<option value="">— sem registo —</option>';
+  db.pigeons.filter(function(p){return p.id!==curId;}).forEach(function(p){var o='<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';if(p.sex==='M')fs.innerHTML+=o;else if(p.sex==='F')ms.innerHTML+=o;});
+  if(editPig!==null){var p=db.pigeons[editPig];document.getElementById('f-ring').value=p.ring;document.getElementById('f-name').value=p.name;document.getElementById('f-year').value=p.year;document.getElementById('f-sex').value=p.sex;initCI(p.color);document.getElementById('f-breed').value=p.breed||'';document.getElementById('f-status').value=p.status;document.getElementById('f-father').value=p.father||'';document.getElementById('f-mother').value=p.mother||'';document.getElementById('f-notes').value=p.notes;pendPhoto=p.photo||null;setPrev(pendPhoto);}
+  else{['f-ring','f-name','f-notes','f-breed'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('f-year').value=new Date().getFullYear();document.getElementById('f-sex').value='M';document.getElementById('f-status').value='ativo';initCI('Azul Barrado');pendPhoto=null;setPrev(null);}
+  document.querySelector('.phw input[type=file]').value='';
+  openM('m-pig');
+}
+function savePig(){
+  var ring=document.getElementById('f-ring').value.trim();if(!ring){alert('Anel obrigatório!');return;}
+  var p={ring:ring,name:document.getElementById('f-name').value.trim(),year:parseInt(document.getElementById('f-year').value)||new Date().getFullYear(),sex:document.getElementById('f-sex').value,color:document.getElementById('f-color').value,breed:document.getElementById('f-breed').value.trim(),status:document.getElementById('f-status').value,father:parseInt(document.getElementById('f-father').value)||'',mother:parseInt(document.getElementById('f-mother').value)||'',notes:document.getElementById('f-notes').value.trim(),photo:pendPhoto||''};
+  if(editPig!==null){p.id=db.pigeons[editPig].id;db.pigeons[editPig]=p;addAct('Editado: '+p.name,'a');}else{p.id=uid(db.pigeons);db.pigeons.push(p);addAct('Adicionado: '+p.name,'b');}
+  saveDB();closeM('m-pig');rPigs();rDash();fillPedSel();
+}
+function editPigById(id){var i=db.pigeons.findIndex(function(p){return p.id===id;});if(i>=0)openPigM(i);}
+function delPigById(id){var i=db.pigeons.findIndex(function(p){return p.id===id;});if(i<0)return;var p=db.pigeons[i];confirm2('Eliminar "' +(p.name||p.ring)+'"?\nEsta ação não pode ser desfeita.','🗑️ Eliminar',function(){addAct('Eliminado: '+p.name,'r');db.pigeons.splice(i,1);saveDB();rPigs();rDash();fillPedSel();});}
+
+// ── EDIT ALL ──
+function toggleEA(){eaMode=true;document.getElementById('btn-ea').style.display='none';document.getElementById('btn-sa').style.display='';rPigs();}
+function cancelEA(){eaMode=false;document.getElementById('btn-ea').style.display='';document.getElementById('btn-sa').style.display='none';}
+function saveAllPigs(){
+  document.querySelectorAll('#pigs-tb tr[data-idx]').forEach(function(row){
+    var i=parseInt(row.dataset.idx);var p=db.pigeons[i];
+    var ring=row.querySelector('.ie-ring').value.trim();if(!ring)return;
+    p.ring=ring;p.name=row.querySelector('.ie-name').value.trim();p.year=parseInt(row.querySelector('.ie-year').value)||p.year;p.sex=row.querySelector('.ie-sex').value;p.color=row.querySelector('.ie-color').value;p.breed=row.querySelector('.ie-breed').value.trim();p.status=row.querySelector('.ie-status').value;
+  });
+  saveDB();cancelEA();rPigs();rDash();addAct('Edição em massa','a');
+}
+
+function setF(el,v){document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});el.classList.add('on');pFlt=v;rPigs();}
+function pSort(k){if(pSk.k===k)pSk.a=!pSk.a;else{pSk.k=k;pSk.a=true;}rPigs();}
+
+function rPigs(){
+  var list=db.pigeons.filter(function(p){if(pFlt==='M'||pFlt==='F')return p.sex===pFlt;if(pFlt!=='all')return p.status===pFlt;return true;}).filter(function(p){if(!pSrch)return true;return(p.ring+p.name+(p.color||'')+(p.breed||'')).toLowerCase().indexOf(pSrch)>=0;});
+  list.sort(function(a,b){var av=a[pSk.k],bv=b[pSk.k];return pSk.a?(av>bv?1:av<bv?-1:0):(av<bv?1:av>bv?-1:0);});
+  var tb=document.getElementById('pigs-tb');
+  if(!list.length){tb.innerHTML='<tr><td colspan="11"><div class="empty"><div class="ei">🕊️</div><p>Nenhum pombo.</p></div></td></tr>';return;}
+  var sxO='<option value="M">♂</option><option value="F">♀</option>';
+  var stO='<option value="ativo">Ativo</option><option value="vendido">Vendido</option><option value="morto">Morto</option><option value="perdido">Perdido</option>';
+  tb.innerHTML=list.map(function(p){
+    var oi=db.pigeons.indexOf(p);
+    var f=p.father?gp(p.father):null;var m=p.mother?gp(p.mother):null;
+    var th=p.photo?'<img src="'+p.photo+'" class="thumb">':'<div class="noth">🕊️</div>';
+    if(eaMode){return '<tr data-idx="'+oi+'" class="iet"><td>'+th+'</td><td><input class="ie-ring" value="'+p.ring+'" style="min-width:85px"></td><td><input class="ie-name" value="'+(p.name||'')+'" style="min-width:65px"></td><td><input class="ie-year" type="number" value="'+p.year+'" style="width:58px"></td><td><select class="ie-sex">'+sxO.replace('value="'+p.sex+'"','value="'+p.sex+'" selected')+'</select></td><td><input class="ie-color" value="'+(p.color||'')+'" style="min-width:75px"></td><td><input class="ie-breed" value="'+(p.breed||'')+'" style="min-width:75px" placeholder="Raça…"></td><td><select class="ie-status">'+stO.replace('value="'+p.status+'"','value="'+p.status+'" selected')+'</select></td><td>'+(f?'<span class="rng" style="font-size:.59rem">'+f.ring+'</span>':'—')+'</td><td>'+(m?'<span class="rng" style="font-size:.59rem">'+m.ring+'</span>':'—')+'</td><td><button class="btn br bsm" onclick="delPigById('+p.id+')">🗑️</button></td></tr>';}
+    return '<tr><td>'+th+'</td><td><span class="rng">'+p.ring+'</span></td><td><b>'+(p.name||'—')+'</b></td><td>'+p.year+'</td><td>'+sxB(p.sex)+'</td><td>'+cdot(p.color)+p.color+'</td><td>'+(p.breed||'—')+'</td><td>'+stB(p.status)+'</td><td>'+(f?'<span class="rng" style="font-size:.59rem">'+f.ring+'</span>':'—')+'</td><td>'+(m?'<span class="rng" style="font-size:.59rem">'+m.ring+'</span>':'—')+'</td><td style="white-space:nowrap"><button class="btn bg bsm" onclick="editPigById('+p.id+')" style="margin-right:3px">✏️</button><div class="rmw" style="display:inline-block"><button class="rmb" onclick="toggleRM(this)">⋯</button><div class="rm"><button onclick="goPed('+p.id+');closeRMs()">🌳 Pedigree</button><div class="rms"></div><button class="dng" onclick="delPigById('+p.id+');closeRMs()">🗑️ Eliminar</button></div></div></td></tr>';
+  }).join('');
+}
+function goPed(id){goS('pedigree');setTimeout(function(){document.getElementById('ped-sel').value=id;rPed();},30);}
+
+// ── RACES ──
+function openRaceM(idx){editRace=(idx!==undefined)?idx:null;document.getElementById('mrace-t').textContent=(editRace!==null)?'Editar Corrida':'Adicionar Corrida';if(editRace!==null){var r=db.races[editRace];document.getElementById('r-name').value=r.name;document.getElementById('r-date').value=r.date;document.getElementById('r-dist').value=r.dist;document.getElementById('r-launch').value=r.launch;document.getElementById('r-notes').value=r.notes;}else{['r-name','r-date','r-dist','r-launch','r-notes'].forEach(function(id){document.getElementById(id).value='';});}openM('m-race');}
+function saveRace(){var n=document.getElementById('r-name').value.trim();if(!n){alert('Nome obrigatório!');return;}var r={name:n,date:document.getElementById('r-date').value,dist:parseInt(document.getElementById('r-dist').value)||0,launch:document.getElementById('r-launch').value.trim(),notes:document.getElementById('r-notes').value.trim()};if(editRace!==null){r.id=db.races[editRace].id;db.races[editRace]=r;}else{r.id=uid(db.races);db.races.push(r);addAct('Corrida: '+r.name,'g');}saveDB();closeM('m-race');rRaces('');fillResFilter();}
+function delRace(idx){confirm2('Eliminar corrida e resultados?','🗑️ Eliminar',function(){var id=db.races[idx].id;db.results=db.results.filter(function(r){return r.raceId!==id;});db.races.splice(idx,1);saveDB();rRaces('');rResults();fillResFilter();});}
+function rRaces(q){var list=db.races.filter(function(r){return !q||r.name.toLowerCase().indexOf(q.toLowerCase())>=0;});var tb=document.getElementById('races-tb');if(!list.length){tb.innerHTML='<tr><td colspan="6"><div class="empty"><div class="ei">🏁</div><p>Sem corridas.</p></div></td></tr>';return;}tb.innerHTML=list.map(function(r){var oi=db.races.indexOf(r);var cnt=db.results.filter(function(x){return x.raceId===r.id;}).length;return '<tr><td><b>'+r.name+'</b></td><td>'+fd(r.date)+'</td><td>'+r.dist+'</td><td>'+(r.launch||'—')+'</td><td>'+cnt+'</td><td><div class="rmw"><button class="rmb" onclick="toggleRM(this)">⋯</button><div class="rm"><button onclick="openRaceM('+oi+');closeRMs()">✏️ Editar</button><div class="rms"></div><button class="dng" onclick="delRace('+oi+');closeRMs()">🗑️ Eliminar</button></div></div></td></tr>';}).join('');}
+
+// ── RESULTS ──
+function fillResFilter(){var s=document.getElementById('res-filt');s.innerHTML='<option value="">Todas as corridas</option>'+db.races.map(function(r){return '<option value="'+r.id+'">'+r.name+'</option>';}).join('');}
+function openResM(){document.getElementById('rs-race').innerHTML=db.races.map(function(r){return '<option value="'+r.id+'">'+r.name+'</option>';}).join('');document.getElementById('rs-pig').innerHTML=db.pigeons.map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');['rs-pos','rs-spd','rs-time'].forEach(function(id){document.getElementById(id).value='';});openM('m-res');}
+function saveRes(){db.results.push({id:uid(db.results),raceId:parseInt(document.getElementById('rs-race').value),pigId:parseInt(document.getElementById('rs-pig').value),pos:parseInt(document.getElementById('rs-pos').value)||0,spd:parseInt(document.getElementById('rs-spd').value)||0,time:document.getElementById('rs-time').value});saveDB();closeM('m-res');rResults();}
+function rResults(){var fid=parseInt(document.getElementById('res-filt').value)||null;var list=fid?db.results.filter(function(r){return r.raceId===fid;}):db.results.slice();list.sort(function(a,b){return a.pos-b.pos;});var tb=document.getElementById('res-tb');if(!list.length){tb.innerHTML='<tr><td colspan="6"><div class="empty"><div class="ei">🏆</div><p>Sem resultados.</p></div></td></tr>';return;}tb.innerHTML=list.map(function(r){var race=gr(r.raceId);var pig=gp(r.pigId);var cl=r.pos===1?'style="color:var(--sage);font-weight:700"':r.pos<=3?'style="color:var(--sky);font-weight:700"':'';return '<tr><td>'+(race?race.name:'—')+'</td><td>'+(pig?pig.name:'—')+'</td><td><span class="rng">'+(pig?pig.ring:'—')+'</span></td><td '+cl+'>🏅 '+r.pos+'º</td><td>'+r.spd+' m/min</td><td>'+(r.time||'—')+'</td></tr>';}).join('');}
+
+// ── HEALTH ──
+function openHlthM(){document.getElementById('h-pig').innerHTML='<option value="">Todo o plantel</option>'+db.pigeons.map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');['h-title','h-desc','h-next'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('h-date').value=new Date().toISOString().slice(0,10);openM('m-hlth');}
+function saveHlth(){var t=document.getElementById('h-title').value.trim();if(!t){alert('Título obrigatório!');return;}db.health.push({id:uid(db.health),date:document.getElementById('h-date').value,type:document.getElementById('h-type').value,title:t,pigId:parseInt(document.getElementById('h-pig').value)||'',desc:document.getElementById('h-desc').value.trim(),next:document.getElementById('h-next').value});addAct('Saúde: '+t,'g');saveDB();closeM('m-hlth');rHlth();}
+function delHlth(i){confirm2('Eliminar registo?','🗑️ Eliminar',function(){db.health.splice(i,1);saveDB();rHlth();});}
+function rHlth(){var el=document.getElementById('hlth-list');if(!db.health.length){el.innerHTML='<div class="empty"><div class="ei">💊</div><p>Sem registos.</p></div>';return;}var s=db.health.slice().sort(function(a,b){return b.date.localeCompare(a.date);});el.innerHTML=s.map(function(h){var oi=db.health.indexOf(h);var pig=h.pigId?gp(h.pigId):null;var bc=h.type==='Antibiótico'?'var(--red)':h.type==='Vacinação'?'var(--sage)':'var(--amb)';return '<div class="hi" style="border-left-color:'+bc+'"><div class="hd">'+fd(h.date)+' · '+h.type+(h.next?' · Próx: '+fd(h.next):'')+'</div><div class="ht">'+h.title+(pig?' — <span class="rng" style="font-size:.59rem">'+pig.ring+'</span>':' — Todo o plantel')+'</div>'+(h.desc?'<div class="hb">'+h.desc+'</div>':'')+'<div style="margin-top:5px"><button class="btn bg bsm" onclick="delHlth('+oi+')">🗑️ Eliminar</button></div></div>';}).join('');}
+
+// ── MEDS ──
+function openMedM(){['med-n','med-e','med-s'].forEach(function(id){document.getElementById(id).value='';});openM('m-med');}
+function saveMed(){var n=document.getElementById('med-n').value.trim();if(!n){alert('Nome obrigatório!');return;}db.meds.push({id:uid(db.meds),name:n,type:document.getElementById('med-t').value,exp:document.getElementById('med-e').value,stock:document.getElementById('med-s').value.trim()});saveDB();closeM('m-med');rMeds();}
+function delMed(i){confirm2('Eliminar?','🗑️ Eliminar',function(){db.meds.splice(i,1);saveDB();rMeds();});}
+function rMeds(){var tb=document.getElementById('meds-tb');if(!db.meds.length){tb.innerHTML='<tr><td colspan="5"><div class="empty"><div class="ei">🧪</div><p>Sem medicamentos.</p></div></td></tr>';return;}tb.innerHTML=db.meds.map(function(m,i){var exp=m.exp&&new Date(m.exp)<new Date();return '<tr><td><b>'+m.name+'</b></td><td>'+m.type+'</td><td style="color:'+(exp?'var(--red)':'inherit')+'">'+fd(m.exp)+(exp?' ⚠️':'')+'</td><td>'+(m.stock||'—')+'</td><td><button class="btn br bsm" onclick="delMed('+i+')">🗑️</button></td></tr>';}).join('');}
+
+// ── BREED (pairs) ──
+function openBreedM(idx){
+  editBreedIdx=(idx!==undefined)?idx:null;
+  document.getElementById('mbreed-t').textContent=(editBreedIdx!==null)?'Editar Casal':'Registar Casal';
+  document.getElementById('b-male').innerHTML=db.pigeons.filter(function(p){return p.sex==='M';}).map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');
+  document.getElementById('b-fem').innerHTML=db.pigeons.filter(function(p){return p.sex==='F';}).map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');
+  document.getElementById('chick-rows').innerHTML='';
+  if(editBreedIdx!==null){var b=db.breed[editBreedIdx];document.getElementById('b-male').value=b.maleId||'';document.getElementById('b-fem').value=b.femaleId||'';document.getElementById('b-cl').value=b.clutch||1;document.getElementById('b-st').value=b.status||'ativo';document.getElementById('b-eg').value=b.eggs||0;document.getElementById('b-eh').value=b.hatched||0;document.getElementById('b-edate').value=b.eggDate||'';document.getElementById('b-hdate').value=b.hatchDate||'';document.getElementById('b-notes').value=b.notes||'';(b.chicks||[]).forEach(function(c){addChickRow(c);});}
+  else{['b-cl','b-eg','b-eh','b-edate','b-hdate','b-notes'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('b-st').value='ativo';}
+  openM('m-breed');
+}
+function addChickRow(c){
+  c=c||{};var wrap=document.getElementById('chick-rows');var div=document.createElement('div');
+  div.style.cssText='display:grid;grid-template-columns:1fr 60px 70px 80px 1fr auto;gap:4px;margin-bottom:4px;align-items:center';
+  div.innerHTML='<input class="ck-ring" placeholder="Anel" value="'+(c.ring||'')+'"><input class="ck-year" type="number" placeholder="Ano" value="'+(c.year||new Date().getFullYear())+'"><select class="ck-sex"><option value="M"'+(c.sex==='M'?' selected':'')+'>♂ M</option><option value="F"'+(c.sex==='F'?' selected':'')+'>♀ F</option></select><input class="ck-color" placeholder="Cor" value="'+(c.color||'')+'"><input class="ck-name" placeholder="Nome" value="'+(c.name||'')+'"><button type="button" onclick="this.parentNode.remove()" style="border:none;background:var(--red-l);color:var(--red);border-radius:4px;padding:2px 6px;cursor:pointer;font-size:12px;white-space:nowrap">✕</button>';
+  wrap.appendChild(div);
+}
+function saveBreed(){
+  var chicks=[];
+  document.querySelectorAll('#chick-rows > div').forEach(function(row){chicks.push({ring:row.querySelector('.ck-ring').value.trim(),year:parseInt(row.querySelector('.ck-year').value)||new Date().getFullYear(),sex:row.querySelector('.ck-sex').value,color:row.querySelector('.ck-color').value.trim(),name:row.querySelector('.ck-name').value.trim()});});
+  var b={maleId:parseInt(document.getElementById('b-male').value)||'',femaleId:parseInt(document.getElementById('b-fem').value)||'',clutch:parseInt(document.getElementById('b-cl').value)||1,status:document.getElementById('b-st').value,eggs:parseInt(document.getElementById('b-eg').value)||0,hatched:parseInt(document.getElementById('b-eh').value)||0,eggDate:document.getElementById('b-edate').value,hatchDate:document.getElementById('b-hdate').value,notes:document.getElementById('b-notes').value.trim(),chicks:chicks};
+  if(editBreedIdx!==null){b.id=db.breed[editBreedIdx].id;db.breed[editBreedIdx]=b;}else{b.id=uid(db.breed);db.breed.push(b);}
+  saveDB();closeM('m-breed');rBreed();
+}
+function delBreed(i){confirm2('Eliminar casal?','🗑️ Eliminar',function(){db.breed.splice(i,1);saveDB();rBreed();});}
+function rBreed(){
+  var tb=document.getElementById('breed-tb');if(!db.breed.length){tb.innerHTML='<tr><td colspan="8"><div class="empty"><div class="ei">🥚</div><p>Sem casais.</p></div></td></tr>';return;}
+  var sm={ativo:'ba',incubação:'bm',concluído:'bs'};
+  tb.innerHTML=db.breed.map(function(b,i){
+    var m=gp(b.maleId);var f=gp(b.femaleId);var chicks=b.chicks||[];
+    var cHtml=chicks.length?chicks.map(function(c){return '<span style="display:inline-flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--bdr);border-radius:4px;padding:1px 5px;font-size:.6rem;margin:1px">'+(c.sex==='M'?'♂':'♀')+' '+(c.name||c.ring||'borracho')+(c.ring&&c.name?' <span style="font-family:monospace;font-size:.57rem;color:var(--slate-l)">('+c.ring+')</span>':'')+'</span>';}).join(''):'<span style="font-size:.62rem;color:var(--slate-l)">—</span>';
+    return '<tr><td>'+(m?sxB('M')+' '+(m.name||m.ring):'—')+'</td><td>'+(f?sxB('F')+' '+(f.name||f.ring):'—')+'</td><td style="text-align:center">'+b.clutch+'ª</td><td style="text-align:center">'+(b.eggs||0)+'</td><td style="text-align:center">'+(b.hatched||0)+'</td><td><span class="bdg '+(sm[b.status]||'bd')+'">'+b.status+'</span>'+(b.hatchDate?'<br><span style="font-size:.57rem;color:var(--slate-l)">'+fd(b.hatchDate)+'</span>':'')+'</td><td style="max-width:180px"><div style="display:flex;flex-wrap:wrap;gap:2px">'+cHtml+'</div>'+(b.notes?'<div style="font-size:.6rem;color:var(--slate-m);margin-top:2px;font-style:italic">'+b.notes+'</div>':'')+'</td><td style="white-space:nowrap"><button class="btn bg bsm" onclick="openBreedM('+i+')" style="margin-right:3px">✏️</button><button class="btn br bsm" onclick="delBreed('+i+')">🗑️</button></td></tr>';
+  }).join('');
+}
+
+// ── BREED TYPES ──
+function openBTM(){['bt-name','bt-origin','bt-desc'].forEach(function(id){document.getElementById(id).value='';});openM('m-breedtype');}
+function saveBT(){var n=document.getElementById('bt-name').value.trim();if(!n){alert('Nome obrigatório!');return;}db.breedtypes.push({id:uid(db.breedtypes),name:n,origin:document.getElementById('bt-origin').value.trim(),desc:document.getElementById('bt-desc').value.trim()});saveDB();closeM('m-breedtype');rBTs();}
+function delBT(i){confirm2('Eliminar raça?','🗑️ Eliminar',function(){var id=db.breedtypes[i].id;db.pigeons.forEach(function(p){if(p.breedId===id)p.breedId='';});db.breedtypes.splice(i,1);saveDB();rBTs();});}
+function rBTs(){var tb=document.getElementById('breeds-tb');if(!db.breedtypes.length){tb.innerHTML='<tr><td colspan="5"><div class="empty"><div class="ei">🐦</div><p>Sem raças.</p></div></td></tr>';return;}tb.innerHTML=db.breedtypes.map(function(b,i){var cnt=db.pigeons.filter(function(p){return p.breed===b.name;}).length;return '<tr><td><b>'+b.name+'</b></td><td>'+(b.origin||'—')+'</td><td style="font-size:.68rem;color:var(--slate-m)">'+(b.desc||'—')+'</td><td>'+cnt+'</td><td><button class="btn br bsm" onclick="delBT('+i+')">🗑️</button></td></tr>';}).join('');}
+
+// ── CONTACTS ──
+function openContM(){['c-n','c-c','c-p','c-e'].forEach(function(id){document.getElementById(id).value='';});openM('m-cont');}
+function saveCont(){var n=document.getElementById('c-n').value.trim();if(!n){alert('Nome obrigatório!');return;}db.contacts.push({id:uid(db.contacts),name:n,club:document.getElementById('c-c').value.trim(),phone:document.getElementById('c-p').value.trim(),email:document.getElementById('c-e').value.trim()});saveDB();closeM('m-cont');rConts();}
+function delCont(i){confirm2('Eliminar contacto?','🗑️ Eliminar',function(){db.contacts.splice(i,1);saveDB();rConts();});}
+function rConts(){var tb=document.getElementById('cont-tb');if(!db.contacts.length){tb.innerHTML='<tr><td colspan="5"><div class="empty"><div class="ei">📋</div><p>Sem contactos.</p></div></td></tr>';return;}tb.innerHTML=db.contacts.map(function(c,i){return '<tr><td><b>'+c.name+'</b></td><td>'+(c.club||'—')+'</td><td>'+(c.phone||'—')+'</td><td>'+(c.email?'<a href="mailto:'+c.email+'" style="color:var(--sky)">'+c.email+'</a>':'—')+'</td><td><button class="btn br bsm" onclick="delCont('+i+')">🗑️</button></td></tr>';}).join('');}
+
+// ── PEDIGREE ──
+function fillPedSel(){var s=document.getElementById('ped-sel');var cur=s.value;s.innerHTML='<option value="">— escolha um pombo —</option>'+db.pigeons.map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');if(cur)s.value=cur;}
+function fillPedPar(root){var pp=document.getElementById('ped-par');if(!root){pp.style.display='none';return;}pp.style.display='flex';var no='<option value="">— desconhecido —</option>';var fs=document.getElementById('ped-f');var ms=document.getElementById('ped-m');fs.innerHTML=no+db.pigeons.filter(function(p){return p.id!==root.id&&p.sex==='M';}).map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');ms.innerHTML=no+db.pigeons.filter(function(p){return p.id!==root.id&&p.sex==='F';}).map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');fs.value=root.father||'';ms.value=root.mother||'';}
+function savePP(){var id=parseInt(document.getElementById('ped-sel').value);if(!id)return;var i=db.pigeons.findIndex(function(p){return p.id===id;});if(i<0)return;db.pigeons[i].father=parseInt(document.getElementById('ped-f').value)||'';db.pigeons[i].mother=parseInt(document.getElementById('ped-m').value)||'';saveDB();rPed();}
+function setPTab(t){pedTab=t;document.getElementById('tab-tree').classList.toggle('on',t==='tree');document.getElementById('tab-fam').classList.toggle('on',t==='fam');document.getElementById('ped-tree').style.display=t==='tree'?'':'none';document.getElementById('ped-fam').style.display=t==='fam'?'':'none';if(t==='fam')rFam();}
+function togPS(sid){var el=document.getElementById(sid);if(!el)return;document.querySelectorAll('.pns').forEach(function(s){if(s.id!==sid)s.style.display='none';});el.style.display=el.style.display==='block'?'none':'block';}
+function setPL(tid,role,val,sid){if(!tid)return;var i=db.pigeons.findIndex(function(p){return p.id===tid;});if(i<0)return;db.pigeons[i][role]=parseInt(val)||'';saveDB();var el=document.getElementById(sid);if(el)el.style.display='none';rPed();}
+
+function rPed(){
+  var id=parseInt(document.getElementById('ped-sel').value);
+  var tree=document.getElementById('ped-tree');var btn=document.getElementById('btn-pdf');
+  if(!id){tree.innerHTML='';document.getElementById('ped-fam').innerHTML='';btn.style.display='none';fillPedPar(null);return;}
+  var root=gp(id);if(!root)return;
+  btn.style.display='';fillPedPar(root);
+  // 4 generations
+  var g2f=root.father?gp(root.father):null,g2m=root.mother?gp(root.mother):null;
+  var g3ff=g2f&&g2f.father?gp(g2f.father):null,g3fm=g2f&&g2f.mother?gp(g2f.mother):null;
+  var g3mf=g2m&&g2m.father?gp(g2m.father):null,g3mm=g2m&&g2m.mother?gp(g2m.mother):null;
+  var g4fff=g3ff&&g3ff.father?gp(g3ff.father):null,g4ffm=g3ff&&g3ff.mother?gp(g3ff.mother):null;
+  var g4fmf=g3fm&&g3fm.father?gp(g3fm.father):null,g4fmm=g3fm&&g3fm.mother?gp(g3fm.mother):null;
+  var g4mff=g3mf&&g3mf.father?gp(g3mf.father):null,g4mfm=g3mf&&g3mf.mother?gp(g3mf.mother):null;
+  var g4mmf=g3mm&&g3mm.father?gp(g3mm.father):null,g4mmm=g3mm&&g3mm.mother?gp(g3mm.mother):null;
+
+  function opts(sex,excId){return '<option value="">— desconhecido —</option>'+db.pigeons.filter(function(p){return p.id!==excId&&(!sex||p.sex===sex);}).map(function(p){return '<option value="'+p.id+'">'+p.ring+(p.name?' – '+p.name:'')+'</option>';}).join('');}
+  function rs(p){return p?db.results.filter(function(r){return r.pigId===p.id;}):[];}
+  function bp(p){var r=rs(p);return r.length?Math.min.apply(null,r.map(function(x){return x.pos;})):null;}
+
+  function nd(p,role,tid,sex,gen){
+    var sid='ps-'+role+'-'+tid;
+    var isRoot=gen===0;
+    var sc=p?(p.sex==='M'?'male':'female'):'empty';
+    var ct='';
+    if(!p){ct='<div class="pnn" style="color:var(--slate-l);font-size:.6rem">Desconhecido</div>'+(gen>0?'<div style="color:var(--sky);font-size:.55rem;margin-top:1px">👆 toque para definir</div>':'');}
+    else{
+      var rc=rs(p).length,bpos=bp(p);
+      ct='<div class="pnr">'+p.ring+'</div>'+
+        '<div class="pnn" style="font-size:'+(isRoot?'.76rem':'.65rem')+'">'+( p.name||'—')+'</div>'+
+        '<div class="pnc">'+cdot(p.color)+p.color+'</div>'+
+        '<div class="pnc">'+p.year+' · '+(p.sex==='M'?'♂':'♀')+'</div>'+
+        (p.breed?'<div class="pnc" style="color:#2563EB">🐦 '+p.breed+'</div>':'')+
+        (p.status&&p.status!=='ativo'?'<div class="pnc" style="color:var(--amb)">● '+p.status+'</div>':'')+
+        (rc>0?'<div class="pnc" style="color:var(--sage)">🏁 '+rc+(bpos?' · 🏅'+bpos+'º':'')+'</div>':'')+
+        (p.notes&&!isRoot?'<div class="pnc" style="font-style:italic;border-top:1px solid var(--bdr);padding-top:1px;margin-top:1px">'+(p.notes.length>30?p.notes.slice(0,30)+'…':p.notes)+'</div>':'');
+    }
+    if(isRoot)return '<div class="pnode root" style="min-width:130px;cursor:default">'+ct+'</div>';
+    return '<div class="pnode '+sc+'" style="min-width:'+(gen===1?'115px':'100px')+'" onclick="togPS(\''+sid+'\')" title="Clique para editar">'+ct+'<div id="'+sid+'" class="pns" onclick="event.stopPropagation()"><select onchange="setPL('+tid+',\''+role+'\',this.value,\''+sid+'\')">'+opts(sex,id)+'</select></div></div>';
+  }
+  function lv(h){return '<div class="lv" style="min-height:'+h+'px"><div class="lct"></div><div class="lcb"></div></div>';}
+  function g(h){return '<div style="height:'+h+'px"></div>';}
+
+  var rootRes=db.results.filter(function(r){return r.pigId===root.id;}).sort(function(a,b){return a.pos-b.pos;});
+  var filhos=db.pigeons.filter(function(p){return p.father===root.id||p.mother===root.id;});
+
+  tree.innerHTML=
+    '<div class="card" style="padding:10px;overflow-x:auto;margin-bottom:8px">'+
+    '<div style="font-size:.72rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:7px">'+
+      '🌳 Pedigree — <b>'+(root.name||root.ring)+'</b><span class="rng">'+root.ring+'</span>'+
+      '<span style="font-size:.57rem;color:var(--slate-l)">💡 toque num nó para editar</span>'+
+    '</div>'+
+    '<div style="display:flex;align-items:stretch">'+
+      '<div style="display:flex;align-items:center;margin-right:3px">'+nd(root,null,root.id,null,0)+'</div>'+lv(200)+
+      '<div style="display:flex;flex-direction:column;justify-content:space-around;margin-right:3px">'+nd(g2f,'father',root.id,'M',1)+g(8)+nd(g2m,'mother',root.id,'F',1)+'</div>'+lv(110)+
+      '<div style="display:flex;flex-direction:column;justify-content:space-around;margin-right:3px">'+nd(g3ff,'father',g2f?g2f.id:0,'M',2)+g(3)+nd(g3fm,'mother',g2f?g2f.id:0,'F',2)+g(8)+nd(g3mf,'father',g2m?g2m.id:0,'M',2)+g(3)+nd(g3mm,'mother',g2m?g2m.id:0,'F',2)+'</div>'+lv(60)+
+      '<div style="display:flex;flex-direction:column;justify-content:space-around">'+
+        nd(g4fff,'father',g3ff?g3ff.id:0,'M',3)+g(2)+nd(g4ffm,'mother',g3ff?g3ff.id:0,'F',3)+g(3)+
+        nd(g4fmf,'father',g3fm?g3fm.id:0,'M',3)+g(2)+nd(g4fmm,'mother',g3fm?g3fm.id:0,'F',3)+g(6)+
+        nd(g4mff,'father',g3mf?g3mf.id:0,'M',3)+g(2)+nd(g4mfm,'mother',g3mf?g3mf.id:0,'F',3)+g(3)+
+        nd(g4mmf,'father',g3mm?g3mm.id:0,'M',3)+g(2)+nd(g4mmm,'mother',g3mm?g3mm.id:0,'F',3)+
+      '</div>'+
+    '</div>'+
+    '<div style="display:flex;gap:8px;margin-top:7px;font-size:.58rem;color:var(--slate-l);flex-wrap:wrap">'+
+      '<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);vertical-align:middle;margin-right:2px"></span>Macho</span>'+
+      '<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ec4899;vertical-align:middle;margin-right:2px"></span>Fêmea</span>'+
+      '<span>🏅 Melhor pos. · 🏁 Corridas · 🐦 Raça</span>'+
+    '</div></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+      '<div class="card" style="padding:9px">'+
+        '<div style="font-size:.58rem;font-weight:700;text-transform:uppercase;color:var(--slate-l);margin-bottom:6px;border-bottom:1px solid var(--bdr);padding-bottom:3px">📋 Dados do Pombo</div>'+
+        (root.photo?'<img src="'+root.photo+'" style="width:56px;height:56px;object-fit:cover;border-radius:5px;float:right;margin:0 0 6px 8px;border:1px solid var(--bdr)">':'')+
+        '<table style="font-size:.64rem;border-collapse:collapse;width:100%">'+
+          '<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0;white-space:nowrap">Anel</td><td style="font-family:monospace">'+root.ring+'</td></tr>'+
+          '<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Ano</td><td>'+root.year+'</td></tr>'+
+          '<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Sexo</td><td>'+(root.sex==='M'?'♂ Macho':'♀ Fêmea')+'</td></tr>'+
+          '<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Cor</td><td>'+cdot(root.color)+root.color+'</td></tr>'+
+          (root.breed?'<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Raça</td><td>'+root.breed+'</td></tr>':'')+
+          '<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Estado</td><td>'+stB(root.status)+'</td></tr>'+
+          (g2f?'<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Pai</td><td><span class="rng" style="font-size:.6rem">'+g2f.ring+'</span> '+(g2f.name||'')+'</td></tr>':'')+
+          (g2m?'<tr><td style="color:var(--slate-l);padding:1px 5px 1px 0">Mãe</td><td><span class="rng" style="font-size:.6rem">'+g2m.ring+'</span> '+(g2m.name||'')+'</td></tr>':'')+
+        '</table>'+
+        (root.notes?'<div style="margin-top:5px;font-size:.63rem;color:var(--slate-m);background:var(--bg);border-radius:4px;padding:4px;border-left:2px solid var(--sky)">'+root.notes+'</div>':'')+
+        '<div style="margin-top:7px"><button class="btn bg bsm" onclick="editPigById('+root.id+')">✏️ Editar</button></div>'+
+      '</div>'+
+      '<div style="display:flex;flex-direction:column;gap:8px">'+
+        '<div class="card" style="padding:9px">'+
+          '<div style="font-size:.58rem;font-weight:700;text-transform:uppercase;color:var(--slate-l);margin-bottom:5px;border-bottom:1px solid var(--bdr);padding-bottom:3px">🏁 Resultados</div>'+
+          (rootRes.length?rootRes.slice(0,5).map(function(r){var race=gr(r.raceId);return '<div style="display:flex;align-items:center;gap:5px;padding:2px 0;border-bottom:1px solid var(--bdr);font-size:.63rem"><span style="font-weight:700;color:'+(r.pos===1?'var(--sage)':r.pos<=3?'var(--sky)':'var(--slate-m)')+'">🏅 '+r.pos+'º</span><span style="flex:1;color:var(--slate-m)">'+(race?race.name:'—')+'</span><span style="color:var(--sky-d)">'+r.spd+' m/min</span></div>';}).join(''):
+          '<div style="font-size:.63rem;color:var(--slate-l)">Sem corridas registadas.</div>')+
+        '</div>'+
+        '<div class="card" style="padding:9px">'+
+          '<div style="font-size:.58rem;font-weight:700;text-transform:uppercase;color:var(--slate-l);margin-bottom:5px;border-bottom:1px solid var(--bdr);padding-bottom:3px">🐣 Filhos no Plantel ('+filhos.length+')</div>'+
+          (filhos.length?filhos.map(function(p){return '<span style="display:inline-flex;align-items:center;gap:3px;background:var(--bg);border:1px solid var(--bdr);border-radius:4px;padding:2px 5px;font-size:.61rem;margin:1px;cursor:pointer" onclick="goToPig('+p.id+')">'+(p.sex==='M'?'♂':'♀')+' '+(p.name||p.ring)+'</span>';}).join(''):'<span style="font-size:.63rem;color:var(--slate-l)">Sem filhos registados.</span>')+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  if(pedTab==='fam')rFam();
+}
+
+// ── FAMILY ──
+function rFam(){
+  var id=parseInt(document.getElementById('ped-sel').value);var el=document.getElementById('ped-fam');
+  if(!id){el.innerHTML='<div class="empty"><p>Seleciona um pombo.</p></div>';return;}
+  var root=gp(id);if(!root)return;
+  var fId=root.father||null,mId=root.mother||null;
+  var ff=fId&&gp(fId)&&gp(fId).father?gp(gp(fId).father):null,fm=fId&&gp(fId)&&gp(fId).mother?gp(gp(fId).mother):null;
+  var mf=mId&&gp(mId)&&gp(mId).father?gp(gp(mId).father):null,mm=mId&&gp(mId)&&gp(mId).mother?gp(gp(mId).mother):null;
+  var gpIds=new Set([ff&&ff.id,fm&&fm.id,mf&&mf.id,mm&&mm.id].filter(Boolean));
+  var groups={parent:{l:'👨‍👩‍👧 Pais',css:'rp',items:[]},child:{l:'🐣 Filhos',css:'rc',items:[]},sib:{l:'👫 Irmãos Inteiros',css:'rs',items:[]},hsib:{l:'🤝 Meios-Irmãos',css:'rh',items:[]},uncle:{l:'🧑 Tios / Tias',css:'ru',items:[]},cousin:{l:'🤝 Primos',css:'rco',items:[]}};
+  if(fId){var fp=gp(fId);if(fp)groups.parent.items.push({p:fp,rel:'♂ Pai'});}
+  if(mId){var mp=gp(mId);if(mp)groups.parent.items.push({p:mp,rel:'♀ Mãe'});}
+  db.pigeons.forEach(function(p){
+    if(p.id===id)return;var pF=p.father||null,pM=p.mother||null;
+    if(pF===id||pM===id){groups.child.items.push({p:p,rel:'filho/a'});return;}
+    if(fId&&mId&&pF===fId&&pM===mId){groups.sib.items.push({p:p,rel:'mesmo pai e mãe'});return;}
+    var sf=fId&&pF===fId,sm=mId&&pM===mId;
+    if(sf&&!sm){groups.hsib.items.push({p:p,rel:'mesmo pai'});return;}
+    if(sm&&!sf){groups.hsib.items.push({p:p,rel:'mesma mãe'});return;}
+    var ur='';
+    if(ff&&pF===ff.id&&pM===(fm?fm.id:null))ur='irmão inteiro do pai';
+    else if(ff&&pF===ff.id)ur='meio-irmão do pai';
+    else if(fm&&pM===fm.id)ur='irmão do pai (avó)';
+    else if(mf&&pF===mf.id&&pM===(mm?mm.id:null))ur='irmão inteiro da mãe';
+    else if(mf&&pF===mf.id)ur='meio-irmão da mãe';
+    else if(mm&&pM===mm.id)ur='irmão da mãe (avó)';
+    if(ur){groups.uncle.items.push({p:p,rel:ur});return;}
+    var pGF=pF?gp(pF):null,pGM=pM?gp(pM):null;
+    var pGPids=new Set([pGF&&pGF.father,pGF&&pGF.mother,pGM&&pGM.father,pGM&&pGM.mother].filter(Boolean));
+    var shared=Array.from(gpIds).filter(function(x){return pGPids.has(x);});
+    if(shared.length)groups.cousin.items.push({p:p,rel:'avó/avô comum: '+shared.map(function(gid){var g=gp(gid);return g?(g.name||g.ring):'?';}).join(', ')});
+  });
+  var html='';var any=false;
+  ['parent','child','sib','hsib','uncle','cousin'].forEach(function(k){var g=groups[k];if(!g.items.length)return;any=true;html+='<div class="fgrp"><div class="ftit">'+g.l+' <span class="fcnt">'+g.items.length+'</span></div><div class="fgrid">';g.items.forEach(function(item){var p=item.p;html+='<div class="fc '+g.css+'" onclick="goToPig('+p.id+')"><div class="fn">'+(p.name||'—')+' '+(p.sex==='M'?'<span class="bdg bm" style="font-size:.56rem">♂</span>':'<span class="bdg bf" style="font-size:.56rem">♀</span>')+'</div><div class="fr">'+p.ring+' · '+p.year+'</div><div class="fl">'+item.rel+'</div></div>';});html+='</div></div>';});
+  if(!any)html='<div class="empty"><div class="ei">🕊️</div><p>Nenhum familiar encontrado.<br><small>Adiciona pais e avós no pedigree.</small></p></div>';
+  el.innerHTML='<div class="card" style="padding:10px">'+html+'</div>';
+}
+function goToPig(id){setPTab('tree');document.getElementById('ped-sel').value=id;rPed();}
+
+// ── DASHBOARD ──
+function rDash(){
+  var active=db.pigeons.filter(function(p){return p.status==='ativo';});
+  document.getElementById('st-tot').textContent=active.length;
+  document.getElementById('st-f').textContent=active.filter(function(p){return p.sex==='F';}).length;
+  document.getElementById('st-m').textContent=active.filter(function(p){return p.sex==='M';}).length;
+  document.getElementById('st-r').textContent=db.races.length;
+  var dp=document.getElementById('d-pigs');var rec=db.pigeons.slice(-5).reverse();
+  dp.innerHTML=rec.length?rec.map(function(p){return '<div class="ai"><span style="font-size:12px">'+(p.sex==='M'?'♂':'♀')+'</span><div class="atx"><b>'+(p.name||'—')+'</b><br><span style="font-size:.57rem;color:var(--slate-l)">'+p.ring+' · '+p.year+'</span></div>'+stB(p.status)+'</div>';}).join(''):'<div style="font-size:.69rem;color:var(--slate-l);padding:5px">Sem pombos.</div>';
+  document.getElementById('d-act').innerHTML=acts.length?acts.slice(0,6).map(function(a){return '<div class="ai"><div class="ado '+a.c+'"></div><div class="atx">'+a.t+'</div><span class="atm">'+tAgo(a.d)+'</span></div>';}).join(''):'<div style="font-size:.69rem;color:var(--slate-l);padding:5px">Sem atividade.</div>';
+  var years={};db.pigeons.forEach(function(p){years[p.year]=(years[p.year]||0)+1;});var ys=Object.keys(years).sort();var maxV=Math.max.apply(null,Object.values(years).concat([1]));
+  document.getElementById('d-chart').innerHTML=ys.map(function(y){return '<div class="bcol"><div class="bbar" style="height:'+((years[y]/maxV)*42)+'px"></div><div class="blbl">'+y+'</div></div>';}).join('');
+  var up=db.health.filter(function(h){return h.next;}).sort(function(a,b){return a.next.localeCompare(b.next);}).slice(0,4);
+  document.getElementById('d-hlth').innerHTML=up.length?up.map(function(h){return '<div class="ai"><div class="ado g"></div><div class="atx">'+h.title+'</div><span class="atm">'+fd(h.next)+'</span></div>';}).join(''):'<div style="font-size:.69rem;color:var(--slate-l);padding:5px">Nenhum agendado.</div>';
+}
+
+// ── BACKUP ──
+function rBkInfo(){var sz=0;try{sz=Math.round(JSON.stringify({db:db,acts:acts}).length/1024);}catch(e){}document.getElementById('bk-info').textContent=db.pigeons.length+' pombos · '+db.races.length+' corridas · '+db.health.length+' registos saúde · ~'+sz+' KB';}
+function exportData(){var blob=new Blob([JSON.stringify({db:db,acts:acts,exported:new Date().toISOString()},null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);var d=new Date();a.download='pombal-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json';a.click();}
+function importData(inp){var f=inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(e){confirm2('Restaurar backup "'+f.name+'"?\nOS DADOS ATUAIS SERÃO SUBSTITUÍDOS.','📂 Restaurar',function(){try{var d=JSON.parse(e.target.result);if(d.db){db=d.db;if(!db.breedtypes)db.breedtypes=[];acts=d.acts||[];saveDB();rDash();rPigs();fillResFilter();rBkInfo();alert('Backup restaurado!');}else{alert('Ficheiro inválido.');}}catch(ex){alert('Erro: '+ex.message);}});};rd.readAsText(f);inp.value='';}
+function resetData(){confirm2('Limpar TODOS os dados?\nEsta ação é irreversível.','🗑️ Limpar tudo',function(){localStorage.removeItem('pp5');seedDB();rDash();rPigs();fillResFilter();rBkInfo();alert('Dados repostos.');});}
+
+// ── LISTAGEM PDF ──
+function printListPDF(){
+  var tipo=document.getElementById('lp-tipo').value;
+  var sexo=document.getElementById('lp-sexo').value;
+  var ano=document.getElementById('lp-ano').value;
+  var agrup=document.getElementById('lp-agrup').value;
+  var now=new Date().toLocaleDateString('pt-PT');
+  var list=db.pigeons.filter(function(p){
+    if(tipo==='ativo')return p.status==='ativo';
+    if(tipo==='vendido')return p.status==='vendido';
+    if(tipo==='morto')return p.status==='morto'||p.status==='perdido';
+    if(tipo==='reprodutor')return p.status==='ativo'&&db.breed.some(function(b){return b.maleId===p.id||b.femaleId===p.id;});
+    if(tipo==='voador')return p.status==='ativo'&&db.results.some(function(r){return r.pigId===p.id;});
+    if(tipo==='semresult')return p.status==='ativo'&&!db.results.some(function(r){return r.pigId===p.id;});
+    return true;
+  }).filter(function(p){if(sexo==='M')return p.sex==='M';if(sexo==='F')return p.sex==='F';return true;})
+    .filter(function(p){if(ano)return String(p.year)===String(ano);return true;});
+
+  var groups=[];
+  if(agrup==='sexo'){var ms=list.filter(function(p){return p.sex==='M';});var fs=list.filter(function(p){return p.sex==='F';});if(ms.length)groups.push({l:'♂ Machos ('+ms.length+')',pigs:ms});if(fs.length)groups.push({l:'♀ Fêmeas ('+fs.length+')',pigs:fs});}
+  else if(agrup==='ano'){var anos={};list.forEach(function(p){(anos[p.year]=anos[p.year]||[]).push(p);});Object.keys(anos).sort().forEach(function(y){groups.push({l:'Ano '+y+' ('+anos[y].length+')',pigs:anos[y]});});}
+  else if(agrup==='raca'){var rc={};list.forEach(function(p){var r=p.breed||'Sem raça';(rc[r]=rc[r]||[]).push(p);});Object.keys(rc).sort().forEach(function(r){groups.push({l:r+' ('+rc[r].length+')',pigs:rc[r]});});}
+  else if(agrup==='cor'){var co={};list.forEach(function(p){var c=p.color||'Sem cor';(co[c]=co[c]||[]).push(p);});Object.keys(co).sort().forEach(function(c){groups.push({l:c+' ('+co[c].length+')',pigs:co[c]});});}
+  else{groups.push({l:'',pigs:list});}
+
+  var tipoLabel={todos:'Todos os Pombos',ativo:'Pombos Ativos',vendido:'Pombos Vendidos',morto:'Mortos / Perdidos',reprodutor:'Reprodutores',voador:'Voadores',semresult:'Sem Resultados'}[tipo]||tipo;
+
+  function pigRow(p){
+    var f=p.father?gp(p.father):null,m=p.mother?gp(p.mother):null;
+    var rs2=db.results.filter(function(r){return r.pigId===p.id;});
+    var best=rs2.length?Math.min.apply(null,rs2.map(function(r){return r.pos;})):null;
+    var ph=p.photo?'<img src="'+p.photo+'" style="width:30px;height:30px;object-fit:cover;border-radius:3px;vertical-align:middle">':'<div style="width:30px;height:30px;background:#F1F5F9;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;vertical-align:middle">🕊️</div>';
+    return '<tr><td style="padding:3px 5px">'+ph+'</td><td style="padding:3px 5px;font-family:monospace;font-size:8px;color:#475569">'+p.ring+'</td><td style="padding:3px 5px;font-weight:700;font-size:9px">'+(p.name||'—')+'</td><td style="padding:3px 5px;font-size:8.5px">'+p.year+'</td><td style="padding:3px 5px;font-size:8.5px">'+(p.sex==='M'?'♂':'♀')+'</td><td style="padding:3px 5px;font-size:8.5px">'+(p.color||'—')+'</td><td style="padding:3px 5px;font-size:8.5px">'+(p.breed||'—')+'</td><td style="padding:3px 5px;font-size:8.5px">'+(f?f.ring:'—')+'</td><td style="padding:3px 5px;font-size:8.5px">'+(m?m.ring:'—')+'</td><td style="padding:3px 5px;font-size:8.5px;color:'+(rs2.length?'#4B7C59':'#94A3B8')+'">'+(rs2.length?rs2.length+'🏁'+(best?' · 🏅'+best+'º':''):'—')+'</td><td style="padding:3px 5px;font-size:7.5px;color:#475569;max-width:90px">'+(p.notes?(p.notes.length>35?p.notes.slice(0,35)+'…':p.notes):'')+'</td></tr>';
+  }
+
+  var body=groups.map(function(g){return (g.l?'<tr><td colspan="11" style="background:#1E293B;color:#fff;padding:4px 7px;font-size:8.5px;font-weight:700;letter-spacing:.4px">'+g.l+'</td></tr>':'')+g.pigs.map(pigRow).join('');}).join('');
+
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+tipoLabel+'</title><style>@page{size:A4 landscape;margin:10mm 12mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;font-size:10px;color:#1E293B}table{width:100%;border-collapse:collapse}thead th{background:#F1F5F9;text-align:left;padding:3px 5px;font-size:7.5px;text-transform:uppercase;letter-spacing:.4px;color:#64748B;font-weight:700;border-bottom:2px solid #E2E8F0}tbody tr:nth-child(even){background:#F8FAFC}tbody tr{border-bottom:1px solid #F1F5F9}</style></head><body>'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1E293B;padding-bottom:5px;margin-bottom:9px"><div><div style="font-size:15px;font-weight:800">🕊️ '+tipoLabel+'</div><div style="font-size:9px;color:#64748B;margin-top:2px">'+list.length+' pombo'+(list.length!==1?'s':'')+(sexo?' · '+(sexo==='M'?'Machos':'Fêmeas'):'')+(ano?' · Ano '+ano:'')+'</div></div><div style="font-size:9px;color:#64748B;text-align:right"><b>Pombal Pro</b><br>'+now+'</div></div>'+
+    '<table><thead><tr><th style="width:34px">Foto</th><th>Anel</th><th>Nome</th><th>Ano</th><th>Sexo</th><th>Cor</th><th>Raça</th><th>Pai</th><th>Mãe</th><th>Corridas</th><th>Notas</th></tr></thead><tbody>'+body+'</tbody></table>'+
+    '<div style="margin-top:7px;text-align:center;font-size:7.5px;color:#94A3B8;border-top:1px solid #E2E8F0;padding-top:4px">Pombal Pro · '+now+' · '+list.length+' pombos</div>'+
+    '<script>window.onload=function(){window.print();window.onafterprint=function(){window.close();}}<\/script></body></html>';
+
+  var w=window.open('','_blank','width=1000,height=700');w.document.write(html);w.document.close();closeM('m-listpdf');
+}
+
+// ── PEDIGREE PDF ──
+function printPed(){
+  var id=parseInt(document.getElementById('ped-sel').value);if(!id)return;
+  var root=gp(id);if(!root)return;
+  var g2f=root.father?gp(root.father):null,g2m=root.mother?gp(root.mother):null;
+  var g3ff=g2f&&g2f.father?gp(g2f.father):null,g3fm=g2f&&g2f.mother?gp(g2f.mother):null;
+  var g3mf=g2m&&g2m.father?gp(g2m.father):null,g3mm=g2m&&g2m.mother?gp(g2m.mother):null;
+  var now=new Date().toLocaleDateString('pt-PT');
+  function pn(p){if(!p)return '<div style="border:1px dashed #ccc;border-left:4px solid #ccc;border-radius:4px;padding:5px 8px;opacity:.4;min-width:110px;font-size:8.5px"><div>Desconhecido</div></div>';var bc=p.sex==='M'?'#2563EB':'#EC4899';return '<div style="border:1px solid #CBD5E1;border-left:4px solid '+bc+';border-radius:4px;padding:5px 8px;background:#F8FAFC;min-width:110px;font-size:8.5px"><div style="font-family:monospace;font-size:7.5px;color:#64748B">'+p.ring+'</div><div style="font-weight:700">'+(p.name||'—')+'</div><div style="font-size:7.5px;color:#64748B">'+p.color+' · '+p.year+(p.breed?' · '+p.breed:'')+'</div></div>';}
+  var res=db.results.filter(function(r){return r.pigId===root.id;}).sort(function(a,b){return a.pos-b.pos;}).slice(0,5);
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Pedigree – '+(root.name||root.ring)+'</title><style>@page{size:A4 landscape;margin:12mm 14mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;font-size:10px;color:#1E293B}</style></head><body>'+
+    '<div style="display:flex;justify-content:space-between;border-bottom:2px solid #1E293B;padding-bottom:6px;margin-bottom:10px"><div><div style="font-size:14px;font-weight:800">🕊️ Pedigree – '+(root.name||root.ring)+'</div><div style="font-size:8.5px;color:#64748B;margin-top:2px"><span style="font-family:monospace;background:#F1F5F9;padding:1px 4px;border-radius:3px">'+root.ring+'</span> · '+root.year+' · '+(root.sex==='M'?'♂':'♀')+' · '+root.color+(root.breed?' · '+root.breed:'')+'</div></div><div style="font-size:9px;color:#64748B;text-align:right"><b>Pombal Pro</b><br>'+now+'</div></div>'+
+    '<table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr><td style="width:140px;padding:3px" rowspan="4">'+pn(root)+'</td><td style="width:13px;padding:0" rowspan="2"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-top:1.5px solid #CBD5E1;border-radius:0 4px 0 0"></div></td><td style="width:130px;padding:3px" rowspan="2">'+pn(g2f)+'</td><td style="width:13px;padding:0"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-top:1.5px solid #CBD5E1;border-radius:0 4px 0 0"></div></td><td style="padding:3px">'+pn(g3ff)+'</td></tr><tr><td style="padding:0"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-bottom:1.5px solid #CBD5E1;border-radius:0 0 4px 0"></div></td><td style="padding:3px">'+pn(g3fm)+'</td></tr><tr><td style="padding:0" rowspan="2"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-bottom:1.5px solid #CBD5E1;border-radius:0 0 4px 0"></div></td><td style="padding:3px" rowspan="2">'+pn(g2m)+'</td><td style="padding:0"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-top:1.5px solid #CBD5E1;border-radius:0 4px 0 0"></div></td><td style="padding:3px">'+pn(g3mf)+'</td></tr><tr><td style="padding:0"><div style="height:100%;border-left:1.5px solid #CBD5E1;border-bottom:1.5px solid #CBD5E1;border-radius:0 0 4px 0"></div></td><td style="padding:3px">'+pn(g3mm)+'</td></tr></table>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px"><div style="border:1px solid #E2E8F0;border-radius:5px;padding:7px"><div style="font-size:7.5px;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:4px;border-bottom:1px solid #E2E8F0;padding-bottom:2px">Dados</div><div style="font-size:8.5px;line-height:1.8"><b>Anel:</b> '+root.ring+'<br><b>Nome:</b> '+(root.name||'—')+'<br><b>Ano:</b> '+root.year+'<br><b>Cor:</b> '+root.color+'<br><b>Raça:</b> '+(root.breed||'—')+'<br><b>Estado:</b> '+root.status+'</div></div><div style="border:1px solid #E2E8F0;border-radius:5px;padding:7px"><div style="font-size:7.5px;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:4px;border-bottom:1px solid #E2E8F0;padding-bottom:2px">Resultados</div>'+(res.length?'<table style="width:100%;font-size:8px;border-collapse:collapse"><tr style="background:#F1F5F9"><th style="text-align:left;padding:2px 3px">Corrida</th><th style="padding:2px 3px">Pos.</th><th style="padding:2px 3px">Vel.</th></tr>'+res.map(function(r){return '<tr><td style="padding:2px 3px">'+(gr(r.raceId)?gr(r.raceId).name:'—')+'</td><td style="padding:2px 3px;font-weight:700">'+r.pos+'º</td><td style="padding:2px 3px">'+r.spd+'</td></tr>';}).join('')+'</table>':'<div style="font-size:8px;color:#94A3B8">Sem resultados.</div>')+'</div><div style="border:1px solid #E2E8F0;border-radius:5px;padding:7px"><div style="font-size:7.5px;text-transform:uppercase;color:#94A3B8;font-weight:700;margin-bottom:4px;border-bottom:1px solid #E2E8F0;padding-bottom:2px">Notas</div><div style="font-size:8.5px;color:#475569">'+(root.notes||'—')+'</div></div></div>'+
+    '<div style="margin-top:8px;text-align:center;font-size:7.5px;color:#94A3B8;border-top:1px solid #E2E8F0;padding-top:4px">Pombal Pro · '+now+'</div>'+
+    '<script>window.onload=function(){window.print();window.onafterprint=function(){window.close();}}<\/script></body></html>';
+  var w=window.open('','_blank','width=900,height=650');w.document.write(html);w.document.close();
+}
+
+// ── INIT ──
+loadDB();rDash();rPigs();fillResFilter();
+</script>
+</body>
+</html>
